@@ -9,7 +9,7 @@ An interactive, hands-on book that teaches QA testers about AI, large language m
 
 - 22 chapters in four parts: **Foundations** (what AI is, LLMs, prompting, daily QA work, test automation, agents, testing AI, risks), **Level up** (quality metrics, data and drift, testing AI apps, security and rules, learning path), **Practice** (seven hands-on exercises) and **Go deeper**: machine learning basics, prompt engineering in depth, judging AI results with statistics, testing the data, AI across the test process, adopting AI in a team, and a capstone project. The last chapter is a 30-day roadmap
 - An optional **Testing basics refresher** for readers who are new to testing
-- A **Practice** tab with 117 extra questions and tasks covering the chapters
+- A **Practice** tab with 117 chapter questions and tasks, plus **50 original exam-style scenario questions** with worked explanations, and a **timed exam practice** mode (20 random questions, 30-minute timer, pass mark of about 65%, with a score by area and a full review)
 - A searchable glossary and a sources page with links to the references used
 - Quick checks, calculators, mock chatbots and checklists. Progress is saved in your browser only
 
@@ -38,7 +38,7 @@ Suggested credit: "AI for QA Testers" by Evaristo Padilla, https://seira049.gith
 
 ## How the content was checked
 
-The book was compared with the topic lists of the ISTQB CT-AI v2.0 and CT-GenAI v1.1 syllabi. It is **not** a replacement for the official syllabi or exams. Every topic on those lists is now explained at an overview level, and the book adds hands-on widgets and a capstone project. The explanations are shorter than the official training, and the book has no exam-style scenario questions.
+The book was compared with the topic lists of the ISTQB CT-AI v2.0 and CT-GenAI v1.1 syllabi. It is **not** a replacement for the official syllabi or exams. Every topic on those lists is now explained at an overview level, and the book adds hands-on widgets and a capstone project. The explanations are shorter than the official training. The scenario questions are original, not official ISTQB questions, and a score on them does not predict a real exam result. Use ISTQB's official sample exams as the final check.
 
 ## A note on accuracy
 

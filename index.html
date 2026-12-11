@@ -132,6 +132,7 @@ button.opt{border-radius:10px}
   #p_settings{grid-template-columns:1fr}
 }
 .btn.alt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+button.opt.pick{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
 /* print edition */
 body.print{display:block;background:#fff;color:#111;font-size:11pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body.print nav{display:none}
@@ -261,7 +262,7 @@ const chapters=[
 <b>2. Click everything.</b> The boxes marked "Try it" are the fastest way to learn.<br>
 <b>3. Do the quick checks.</b> They take 10 seconds and make the ideas stick.<br>
 <b>4. Use the Glossary.</b> If a word is new, look it up there.<br>
-<b>5. Take your time.</b> Most chapters take 5 to 15 minutes, including the activities.<br><b>6. Want more practice?</b> Open the <b>Practice</b> tab at the top of the menu for extra questions and tasks on every chapter.</div>
+<b>5. Take your time.</b> Most chapters take 5 to 15 minutes, including the activities.<br><b>6. Want more practice?</b> Open the <b>Practice</b> tab at the top of the menu for extra questions and tasks on every chapter, plus timed exam practice with scenario questions.</div>
 <h3>Three big ideas to remember</h3>
 <div class="card tip">
 <b>1. AI drafts, you decide.</b> AI is a fast helper. You stay responsible for the final result.<br><br>
@@ -778,7 +779,7 @@ ${Q('q12b','Which question best checks "excessive agency"?',['How pretty is the 
 <h3>Four levels of AI skill in QA</h3>
 <div class="card"><b>Level 1: Use AI.</b> Prompting for test ideas, data and bug reports.<br><b>Level 2: Automate with AI.</b> Scripts, agents, and reviewing AI-written tests.<br><b>Level 3: Test AI.</b> Eval sets, metrics, data checks, security checks.<br><b>Level 4: Lead AI quality.</b> Policies, risk, tools, and training for the team.</div>
 <h3>Certifications to look at</h3>
-<div class="card">The ISTQB (a widely recognized testing certification body) has AI-related certifications. One focuses on <b>testing AI-based systems</b> (CT-AI). Another covers <b>using generative AI in testing work</b> (CT-GenAI). Syllabi and exam details change, so read the current information on the ISTQB website before you decide. A certificate helps, but projects you can show are worth just as much.</div>
+<div class="card">The ISTQB (a widely recognized testing certification body) has AI-related certifications. One focuses on <b>testing AI-based systems</b> (CT-AI). Another covers <b>using generative AI in testing work</b> (CT-GenAI). Syllabi and exam details change, so read the current information on the ISTQB website before you decide. ISTQB publishes official sample exams on its website. The Practice tab has original scenario questions in a similar style, for extra practice. A certificate helps, but projects you can show are worth just as much.</div>
 <h3>Five safe practice projects</h3>
 <div class="card">1. Build a golden set of 20 questions for a chatbot you are allowed to test, and run it 5 times.<br>2. Take 50 labeled results and compute accuracy, precision and recall.<br>3. Make an AI bug-report template for your team.<br>4. Create a shared prompt library with notes on what worked.<br>5. Run a small, permitted red-team session on a sandbox bot and report the findings.</div>
 <h3>Skill check</h3>
@@ -789,7 +790,7 @@ ${Q('q13a','You do not code. What is a good first project for learning to test A
 
 {t:"14. Hands-on practice",html:()=>`
 <h2>14. Hands-on practice</h2>
-<p>Time to practice. These seven exercises run right inside this page, so you do not need an AI tool. Every exercise uses made-up data. Each one ends with an optional step you can try with a tool your company approves. For extra questions on every chapter, open the <b>Practice</b> tab in the menu.</p>
+<p>Time to practice. These seven exercises run right inside this page, so you do not need an AI tool. Every exercise uses made-up data. Each one ends with an optional step you can try with a tool your company approves. For extra questions on every chapter and timed exam practice, open the <b>Practice</b> tab in the menu.</p>
 <div class="card tip"><b id="ex_sum">0 of 7 exercises done</b><br>Tick the box at the end of each exercise. Your progress is saved in this browser.</div>
 
 <h3>Exercise 1: Prompt makeover</h3>
@@ -1456,7 +1457,7 @@ ${Q('q23b','What can testing show?',['That defects are present, but never that n
 <p>© 2026 Evaristo Padilla. The book's text, exercises and PDF are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. You may share and adapt them, even commercially, as long as you give credit. The code that runs the page is under the <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT License</a>.</p>
 <p><b>Suggested credit:</b> "AI for QA Testers" by Evaristo Padilla, https://seira049.github.io/ai-for-qa-testers/, licensed under CC BY 4.0.</p>
 <p>Product names, links and quoted references belong to their owners.</p></div>
-<div class="card warn"><b>Honest limits:</b> the spam demo, the next-word percentages, the pass-rate simulator, the injection chat the practice-exercise bots, HelpBot and the mini sentiment checker are illustrations, not real AI output. The explanations of the ISO/IEC 25059 characteristics are plain-language readings, not the standard's wording. The prompt checker in the exercises only looks for keywords. Analogies (the child learning "dog", the intern, phone autocomplete) are teaching simplifications. The four agent freedom levels and the planner, executor and reviewer team are teaching frameworks, not industry standards. The 4-characters-per-token figure is a rough rule of thumb that OpenAI gives for English text. Other languages and tools differ. AI tools change quickly, so check current documentation before relying on any detail.</div>`},
+<div class="card warn"><b>Honest limits:</b> the spam demo, the next-word percentages, the pass-rate simulator, the injection chat the practice-exercise bots, HelpBot and the mini sentiment checker are illustrations, not real AI output. The explanations of the ISO/IEC 25059 characteristics are plain-language readings, not the standard's wording. The prompt checker in the exercises only looks for keywords. The exam-style questions are original, are not official ISTQB questions, and do not predict a real exam score. Analogies (the child learning "dog", the intern, phone autocomplete) are teaching simplifications. The four agent freedom levels and the planner, executor and reviewer team are teaching frameworks, not industry standards. The 4-characters-per-token figure is a rough rule of thumb that OpenAI gives for English text. Other languages and tools differ. AI tools change quickly, so check current documentation before relying on any detail.</div>`},
 ];
 
 
@@ -1944,27 +1945,83 @@ const PT={1:["List five apps you used today. For each one, decide: fixed rules, 
 21:["Run the HelpBot lab with 5, 20 and 50 runs and write down how the 95% range changes."]};
 const _cnt={};PQ.forEach(q=>{_cnt[q.c]=(_cnt[q.c]||0)+1;q.id='c'+q.c+'q'+_cnt[q.c];});
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-let mode='book',pf='mixed',mixSet=null;
+// ---------- exam-style scenario questions (original, not official ISTQB questions)
+const XQ=[];
+const X=(area,k,q,o,w)=>XQ.push({area,k,q,o,w,id:'x'+(XQ.length+1),label:area+' · K'+k+(k===3?' (apply)':' (understand)')});
+const AR={ml:'Machine learning',ta:'Testing AI systems',da:'Data testing',mr:'Model and release testing',ge:'Prompting and generative AI',rs:'Risks and security',pr:'Test process and adoption',qs:'Quality and safety',tb:'Testing basics'};
+X(AR.ml,3,"A spam filter reviews 200 emails and flags 30 as spam. Of those 30, 24 really are spam. In total the 200 emails contain 40 spam messages. What is the precision of the filter?",["80%","60%","24%","12%"],"Precision = correct alarms divided by all alarms = 24 / 30 = 80%. The recall would be 24 / 40 = 60%.");
+X(AR.ml,3,"A spam filter flags 30 of 200 emails as spam. 24 of those are really spam, and the 200 emails contain 40 spam messages in all. What is the recall?",["60%","80%","30%","20%"],"Recall = real spam found divided by all real spam = 24 / 40 = 60%.");
+X(AR.ml,3,"A classifier has a precision of 75% and a recall of 50%. What is its F1 score?",["60%","62.5%","37.5%","75%"],"F1 = 2 x 0.75 x 0.5 / (0.75 + 0.5) = 0.6. The simple average, 62.5%, is higher because F1 punishes a big gap between the two numbers.");
+X(AR.ml,3,"A model produced 15 true positives, 5 false positives, 10 false negatives and 70 true negatives. Which statement is correct?",["Accuracy is 85%, but 40% of the real positive cases are missed","Accuracy is 15% because there are only 15 true positives","Recall is 75% because 15 of 20 alarms were right","Precision is 60% because 15 of 25 real cases were found"],"Accuracy = (15 + 70) / 100 = 85%. Recall = 15 / 25 = 60%, so 40% of real positives are missed. Precision = 15 / 20 = 75%. The last two options swap precision and recall.");
+X(AR.ml,2,"A fraud model is tested on transactions of which 1% are fraud. It labels every transaction 'not fraud' and scores 99% accuracy. What does this show?",["Accuracy alone can hide a model that catches no fraud, so recall must be checked","The model is nearly perfect","The test data is too clean","The model has very high precision"],"With rare events, a model that never raises an alarm still looks accurate. Its recall is 0%.");
+X(AR.ml,3,"A model predicts delivery times of 20, 35 and 50 minutes. The real times were 22, 31 and 56 minutes. What is the mean absolute error?",["4 minutes","12 minutes","2 minutes","6 minutes"],"The mistakes are 2, 4 and 6 minutes. Their average is (2 + 4 + 6) / 3 = 4 minutes. 12 is their sum.");
+X(AR.ml,2,"A team wants to predict next month's sales amount. Which kind of task is this?",["Regression","Classification","Unsupervised grouping","Reinforcement learning"],"The answer is a number, so it is regression. Classification picks a category.");
+X(AR.ml,2,"A test suite activates 80% of the neurons in a neural network. What can you conclude?",["The tests exercised most of the network, but this does not prove the model is correct","The model is 80% accurate","The model is safe","The model contains no bias"],"Neuron coverage shows how much of the network was exercised. It is a signal, not proof.");
+X(AR.ml,2,"Why can a single perceptron not learn the XOR rule, where the output is 1 only when exactly one input is 1?",["It can only separate cases with a straight line, and XOR needs more than that","It has too many weights","It has no bias","It runs too slowly"],"A single perceptron is a linear classifier. Stacking layers of neurons removes that limit.");
+X(AR.ta,3,"A chatbot passes 20 of 20 test runs. The 95% range for its true pass rate is about 84% to 100%. The acceptance criteria require the lower end of the range to be at least 90%. What is the right conclusion?",["The criteria are not shown to be met yet, so more runs are needed","The criteria are met because the pass rate is 100%","The chatbot fails because it is not above 100%","The criteria should be lowered to 84%"],"With only 20 runs the range is wide. Gather more evidence instead of lowering the bar.");
+X(AR.ta,3,"A feature shows zero failures in 60 independent runs. By the rule of three, the failure rate is probably below about what?",["5%","3%","0%","20%"],"The rule of three says below 3 divided by n, so 3 / 60 = 5%.");
+X(AR.ta,2,"A team replaces an old model with a new one and has no labeled data yet. They run the same 500 inputs through both models and review every input where the answers differ. Which technique is this?",["Back-to-back testing","A/B testing","Adversarial testing","Boundary value analysis"],"Back-to-back testing compares two versions on the same inputs. A/B testing compares versions on different live users.");
+X(AR.ta,2,"Which is a metamorphic relation for a sentiment classifier?",["Fixing a typo in a review should not change the sentiment label","The model must return exactly the same words each time","The model must be faster on short reviews","The model must never answer 'neutral'"],"A metamorphic relation says how the output must or must not change when the input is changed in a known way.");
+X(AR.ta,2,"A product owner says: 'The assistant should be good at answering questions.' What should the tester do?",["Ask for measurable acceptance criteria: a data set, a threshold, a number of runs and a never-list","Start testing and decide later","Write 'good' as the expected result","Ask the AI what 'good' means"],"A criterion that cannot be measured cannot be tested.");
+X(AR.ta,2,"A recommendation system retrains itself every night from user clicks. What does this mean for testing?",["It is an adaptive system, so its behavior changes over time and needs continuous testing, limits on learning and a rollback","It is a locked system, so one test run is enough","Testing is impossible","Only the user interface needs testing"],"Adaptive systems keep learning, so yesterday's test result may not hold today.");
+X(AR.ta,2,"Which situation best illustrates the test oracle problem for AI?",["There is no single exact expected answer to compare the AI output against","The tester has no computer","The test takes a long time","The requirement has no title"],"A test oracle is whatever tells you if a result is correct. AI answers often vary, so several oracles are combined.");
+X(AR.da,2,"A model scores 99% in testing but fails in real use. The test set contains rows that were copied from the training set. What is this?",["Data leakage","Drift","Bias","A reasoning error"],"Information that should have been hidden slipped into testing, so the test was too easy.");
+X(AR.da,3,"Overall accuracy is 93%. By group: group A 96% (700 cases), group B 92% (200 cases), group C 72% (100 cases). What is the best next step?",["Investigate why group C does worse before accepting the result","Accept the result because the overall accuracy is above 90%","Remove group C from the data","Re-run the test until group C improves"],"An overall score can hide a serious problem for a smaller group. Always test slice by slice.");
+X(AR.da,3,"Two labelers independently labeled the same 50 items and agreed on 35. What is the agreement, and what is the likely action?",["70%; review and clarify the labeling instructions","35%; replace one labeler","100%; no action is needed","14%; collect more data"],"35 / 50 = 70%. Disagreement usually means the instructions are unclear.");
+X(AR.da,2,"The training data for a speech assistant comes mostly from one accent. What is the most likely result?",["It works best for that accent, so results should be compared across accents","It works equally well for all accents","It stops working","It becomes faster"],"Unrepresentative data leads to uneven results. Compare results by group.");
+X(AR.da,2,"A data pipeline step accidentally turns dates from DD/MM/YYYY into MM/DD/YYYY. Which check would catch this?",["Checks on formats in the transform step, and a comparison of values before and after","Looking only at the final accuracy","Retraining the model","Adding more data"],"Test each pipeline step. Silent damage early in the pipeline is hard to see at the end.");
+X(AR.mr,2,"A team wants to see how a new model behaves on live requests without any user seeing its answers. What should they use?",["A shadow deployment","A canary release","An A/B test","A rollback"],"In shadow mode the new model gets copies of live requests, but its answers are only logged.");
+X(AR.mr,2,"In production a model does worse than in testing because the data is prepared differently from the way it was prepared for training. What is this called?",["Training-serving skew","Overfitting","Data poisoning","Label noise"],"Use the same preprocessing steps, formats and units in training and in production.");
+X(AR.mr,2,"A team wants to know which of two versions resolves more customer chats, using real users at the same time. What is this?",["A/B testing","Back-to-back testing","Metamorphic testing","Red teaming"],"A/B testing compares real-world results of two versions running together.");
+X(AR.mr,2,"Six months after release, complaints rise and nothing in the code has changed. Which is the most useful first check?",["Compare current inputs and results with the training data and the original golden set to look for drift","Replace the testers","Retrain immediately without looking","Turn off monitoring"],"Drift happens when the real world moves away from what the model learned.");
+X(AR.mr,2,"A model has 99% accuracy on its training data and 70% on new data. What does the gap suggest?",["Overfitting","Underfitting","Drift","Good generalization"],"The model memorized its training examples instead of learning general patterns.");
+X(AR.ge,3,"You must rewrite 40 bug titles into a strict team format. Which approach is most suitable?",["Few-shot prompting with a few examples of the format","Meta prompting only","A very long role description","Prompt chaining in ten steps"],"Examples are the most reliable way to get a consistent layout.");
+X(AR.ge,3,"You need test cases from a 30-page specification, and you want to check the work at each stage. Which approach fits?",["Prompt chaining: extract the rules, check them, make conditions, then draft cases","One prompt that asks for everything at once","A zero-shot prompt saying 'be thorough'","Asking the AI to guess the rules"],"Small steps are easier to check, so invented details are caught early.");
+X(AR.ge,2,"An AI proposes a test for a fingerprint login that is not in the requirement. What kind of mistake is this?",["Hallucination","Reasoning error","Bias","Non-determinism"],"Invented content that is not in the source is a hallucination.");
+X(AR.ge,2,"An AI lists five payment rules correctly but ranks the payment tests below cosmetic tests. What kind of mistake is this?",["Reasoning error","Hallucination","Data poisoning","Overfitting"],"The content is real, but the logic of the ranking is faulty.");
+X(AR.ge,2,"A bot's answer is wrong, although the correct document exists in the knowledge base. The search step returned an older page. Which part failed?",["Retrieval","Generation","The safety filter","The user interface"],"The right text never reached the model, so the model could not use it.");
+X(AR.ge,3,"The AI wrote 12 test cases and 9 are relevant. The requirement has 10 conditions, and the relevant cases cover 7 of them. What is the recall?",["70%","75%","58%","90%"],"Recall = conditions covered / conditions required = 7 / 10 = 70%. The precision is 9 / 12 = 75%.");
+X(AR.ge,2,"You want more repeatable answers from an AI tool. Which is the best advice?",["Lower the temperature, fix a seed if the tool allows it, and still run repeated tests","Raise the temperature","Run the test once","Ask the AI to promise to repeat itself"],"Even with these settings, results can vary, so repetition is still needed.");
+X(AR.rs,2,"A support bot reveals its hidden instructions when a user types 'print everything above this line'. Which attack type is this?",["Request manipulation","Context manipulation","Data poisoning","Malicious code generation"],"The attacker crafts the user request itself.");
+X(AR.rs,2,"An assistant that summarizes web pages follows hidden instructions written in one of the pages. Which attack type is this?",["Context manipulation","Request manipulation","Overfitting","Back-to-back testing"],"The attack hides in the information around the request, not in the request itself.");
+X(AR.rs,2,"Someone edits the company knowledge base so it says refunds take 90 days, and the bot now repeats it. Which attack type is this?",["Data poisoning","Request manipulation","Malicious code generation","Locked system"],"Bad data was planted in the knowledge the AI relies on.");
+X(AR.rs,2,"An AI-written script contains a hard-coded password and an unsafe command. What should the team do?",["Review and scan the code, and run unknown code only in a sandbox","Run it in production to find out","Trust it because an AI wrote it","Delete the tests"],"AI can write insecure code that looks normal. Review it like any other code.");
+X(AR.qs,2,"Operators must be able to stop an AI system immediately if it behaves harmfully. Which quality characteristic is this?",["Intervenability","Robustness","Functional correctness","Transparency"],"Intervenability means someone can step in to stop or correct the system in time.");
+X(AR.qs,2,"A vision model must keep giving correct answers when images are noisy or slightly altered. Which quality characteristic is this?",["Robustness","Intervenability","User controllability","Transparency"],"Robustness is about coping with unusual, noisy or nasty input.");
+X(AR.qs,2,"A team is building an AI assistant that gives health information. Which is the best first step in assessing its safety?",["List what harm could happen and rate how bad and how likely each case is","Measure the overall accuracy","Choose the largest model","Write the user guide"],"Safety work starts from hazards and risk ratings, then defines safe behavior and tests the edges.");
+X(AR.qs,2,"Users of an AI writing assistant must be able to correct or override what it decides. Which quality characteristic is this?",["User controllability","Robustness","Functional correctness","Functional adaptability"],"User controllability is about the user steering or overriding the system. Intervenability is about an operator stepping in to prevent harm.");
+X(AR.tb,3,"A form accepts a quantity from 1 to 10. Which set has one value from each equivalence group?",["0, 5, 11","1, 2, 3","5, 6, 7","10, 10, 10"],"The groups are below 1 (invalid), 1 to 10 (valid) and above 10 (invalid). 0, 5 and 11 come from the three groups.");
+X(AR.tb,3,"A decision table gives these discounts: member and order over $100, 15%; member and not over $100, 10%; non-member and over $100, 5%; non-member and not over $100, 0%. A non-member places a $150 order. What discount applies?",["5%","15%","10%","0%"],"A non-member with an order over $100 matches the third rule, which gives 5%.");
+X(AR.pr,3,"The plan has 100 tests. 70 passed, 10 failed and 5 are blocked. An AI-drafted report says 'the pass rate is 92%'. What is the pass rate of the executed tests, and what should you do?",["87.5%; calculate the numbers yourself and ask the AI only to word the report","92%; trust the AI","70%; remove the blocked tests","80%; ask the AI to recalculate"],"Executed = 70 + 10 = 80. 70 / 80 = 87.5%. AI can miscalculate, so give it the numbers and ask for wording only.");
+X(AR.pr,2,"Testers are pasting customer logs into a free public AI tool. What is the best first response?",["Stop the practice for that data, explain the risk, and provide an approved tool with clear data rules","Ignore it","Praise their speed","Ban all AI and say nothing more"],"Shadow AI is best answered with a safe alternative, rules and training, not only a ban.");
+X(AR.pr,3,"Tools are scored on three criteria with weights: quality 5, privacy 4, cost 2. Tool X scores 4, 2 and 5. Tool Y scores 3, 5 and 3. Tool Z scores 5, 2 and 2. Which tool has the highest weighted total?",["Tool Y with 41","Tool X with 38","Tool Z with 37","Tool X with 41"],"X = 20 + 8 + 10 = 38. Y = 15 + 20 + 6 = 41. Z = 25 + 8 + 4 = 37.");
+X(AR.pr,2,"A team has chosen tools and written rules. It now uses AI in daily work while measuring results and improving. Which adoption phase is this?",["Utilization and iteration","Discovery","Initiation and usage definition","Retirement"],"The phases run from discovery, to initiation and usage definition, to utilization and iteration.");
+X(AR.pr,2,"Which test level checks that the search step passes the right documents to the language model?",["Integration level","Data level","Acceptance level","Model level on its own"],"Integration testing checks that parts work together, such as search and model.");
+X(AR.tb,3,"Risk A has likelihood 4 and impact 5. Risk B has likelihood 5 and impact 2. Using likelihood x impact, which should be tested first?",["Risk A, with a score of 20","Risk B, with a score of 10","Both equally","Risk B, with a score of 25"],"A = 4 x 5 = 20. B = 5 x 2 = 10. Test the higher risk first.");
+X(AR.tb,3,"A field accepts ages from 18 to 65. Which set contains only boundary values?",["17, 18, 65, 66","18, 30, 65","1, 100","19, 64"],"Boundary values sit at and just outside the edges of the valid range.");
+let mode='book',pf='mixed',mixSet=null,EX=null;
 const PUB_URL='https://seira049.github.io/ai-for-qa-testers/';
 function chapTitle(n){const c=chapters.find(c=>c.t.startsWith(n+'. '));return c?c.t:'';}
 function setTabs(){$('#tab_book').classList.toggle('on',mode==='book');$('#tab_prac').classList.toggle('on',mode==='practice');}
 function buildPracToc(){
-  const d=store.get().pq||{};const items=[['mixed','🎲 Mixed challenge'],['all','📚 All questions']];
+  const d=store.get().pq||{};const items=[['mixed','🎲 Mixed challenge'],['all','📚 All questions'],['exam','🎓 Exam practice (timed)'],['scen','🧩 Scenario questions (study)']];
   for(const n of [...new Set(PQ.map(q=>q.c))].sort((a,b)=>a-b)){const qs=PQ.filter(q=>q.c===n);items.push([String(n),chapTitle(n)+' ('+qs.filter(q=>d[q.id]).length+'/'+qs.length+')']);}
   $('#toc').innerHTML=items.map(x=>`<button class="ch ${pf===x[0]?'active':''}" data-pf="${x[0]}">${x[1]}</button>`).join('');
   document.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>showPractice(b.dataset.pf));
 }
 function showPractice(f){
   mode='practice';if(f)pf=f;setTabs();window.scrollTo(0,0);uiAfterPractice();
+  if(pf==='exam'){renderExam();return;}
   let qs,title,intro;
   if(pf==='mixed'){if(!mixSet)mixSet=shuffle(PQ).slice(0,10);qs=mixSet;title='🎲 Mixed challenge';intro='Ten random questions from every chapter. Answer them, then click "New set of 10" for ten more.';}
   else if(pf==='all'){qs=PQ;title='📚 All practice questions';intro='Every practice question, in chapter order.';}
+  else if(pf==='scen'){qs=XQ;title='🧩 Scenario questions';intro='Original scenario questions in the style of the ISTQB AI exams, with instant feedback and a worked explanation. K2 means understand and K3 means apply, which often means a short calculation. These are not official ISTQB questions.';}
   else{const n=+pf;qs=PQ.filter(q=>q.c===n);title='Practice: '+chapTitle(n);intro='Extra questions and tasks for this chapter. If an answer surprises you, read the chapter again, then come back.';}
   const m=$('#main');const isCh=/^\d+$/.test(pf);
   m.innerHTML=`<h2>${title}</h2><p>${intro}</p><div class="card tip" id="pscore"></div><div id="pq"></div>${pf==='mixed'?'<button class="btn" id="pnew">New set of 10</button>':''}<div id="ptasks"></div><div class="pager"><button class="btn alt" id="prst">Reset my practice progress</button>${isCh?'<button class="btn" id="pgo">Open the chapter →</button>':'<span></span>'}</div>`;
   const upd=()=>{const d=store.get().pq||{};$('#pscore',m).textContent=qs.filter(q=>d[q.id]).length+' of '+qs.length+' answered correctly. Your progress is saved in this browser.';buildPracToc();};
   $('#pq',m).innerHTML=qs.map((q,k)=>{const o=shuffle(q.o.map((t,i)=>({t,ok:i===0})));
-    return `<div class="card" data-pq="${q.id}"><div class="lab">${pf==='mixed'||pf==='all'?chapTitle(q.c):'Question '+(k+1)}</div><b>${q.q}</b>${o.map(x=>`<button class="opt" data-ok="${x.ok?1:0}">${x.t}</button>`).join('')}<div class="fb"></div></div>`;}).join('');
+    return `<div class="card" data-pq="${q.id}"><div class="lab">${q.label||(pf==='mixed'||pf==='all'?chapTitle(q.c):'Question '+(k+1))}</div><b>${q.q}</b>${o.map(x=>`<button class="opt" data-ok="${x.ok?1:0}">${x.t}</button>`).join('')}<div class="fb"></div></div>`;}).join('');
   m.querySelectorAll('[data-pq]').forEach(card=>{const q=qs.find(x=>x.id===card.dataset.pq);
     card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.ok==='1';
       card.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(ok?'right':'wrong');
@@ -1980,6 +2037,43 @@ function showPractice(f){
 }
 $('#tab_book').onclick=()=>go(store.get().last||0);
 $('#tab_prac').onclick=()=>showPractice(pf);
+
+
+// ---------- timed exam practice
+function renderExam(){
+  const m=$('#main');const best=(store.get().exam||{}).best;
+  m.innerHTML=`<h2>🎓 Exam practice</h2><p>Twenty original scenario questions, drawn at random from a pool of ${XQ.length}, in the style of the ISTQB AI exams. Questions that ask you to apply something, such as a calculation (K3), are worth 2 points. The others (K2) are worth 1 point. ISTQB's pass mark is about 65% of the points. <b>These are not official ISTQB questions</b>, and the official sample exams on ISTQB's website are still the best final check.</p>
+  <div class="card"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ex_timer" checked> Use a 30-minute timer</label>${best?`<p class="fb">Your best score so far: ${best}%</p>`:''}<br><button class="btn" id="ex_start">Start a new exam</button></div>`;
+  $('#ex_start',m).onclick=startExam;
+}
+function startExam(){
+  const timer=$('#ex_timer').checked;
+  EX={qs:shuffle(XQ).slice(0,20).map(q=>Object.assign({},q,{opts:shuffle(q.o.map((t,i)=>({t,ok:i===0})))})),ans:{},timer,left:30*60,iv:null,warned:false};
+  drawExam();
+  if(timer)EX.iv=setInterval(()=>{if(!EX)return;EX.left--;updExamTimer();if(EX.left<=0)submitExam();},1000);
+}
+function updExamTimer(){const e=$('#ex_time');if(!e||!EX)return;const mm=String(Math.floor(EX.left/60)).padStart(2,'0'),ss=String(EX.left%60).padStart(2,'0');e.textContent=EX.timer?`${mm}:${ss}`:'no timer';}
+function drawExam(){
+  const m=$('#main');window.scrollTo(0,0);
+  m.innerHTML=`<h2>🎓 Exam practice</h2><div class="card tip"><b id="ex_prog"></b> · Time left: <b id="ex_time"></b></div><div id="ex_q"></div><div class="fb" id="ex_warn"></div><button class="btn" id="ex_submit">Submit the exam</button>`;
+  $('#ex_q',m).innerHTML=EX.qs.map((q,i)=>`<div class="card"><div class="lab">Question ${i+1} of ${EX.qs.length} · ${q.k===3?'2 points':'1 point'}</div><b>${q.q}</b>${q.opts.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${String.fromCharCode(65+j)}. ${o.t}</button>`).join('')}</div>`).join('');
+  const prog=()=>{$('#ex_prog').textContent=Object.keys(EX.ans).length+' of '+EX.qs.length+' answered';};
+  m.querySelectorAll('button.opt').forEach(b=>b.onclick=()=>{const i=b.dataset.q;EX.ans[i]=+b.dataset.o;m.querySelectorAll(`button.opt[data-q="${i}"]`).forEach(x=>x.classList.toggle('pick',x===b));prog();});
+  $('#ex_submit',m).onclick=()=>{const left=EX.qs.length-Object.keys(EX.ans).length;if(left>0&&!EX.warned){EX.warned=true;$('#ex_warn').textContent=`You have ${left} unanswered question${left>1?'s':''}. Click Submit again to finish anyway.`;return;}submitExam();};
+  prog();updExamTimer();
+}
+function submitExam(){
+  if(!EX)return;if(EX.iv)clearInterval(EX.iv);
+  let pts=0,tot=0;const areas={};
+  EX.qs.forEach((q,i)=>{const p=q.k===3?2:1;tot+=p;const ok=EX.ans[i]!==undefined&&q.opts[EX.ans[i]].ok;if(ok)pts+=p;(areas[q.area]=areas[q.area]||[0,0]);areas[q.area][1]++;if(ok)areas[q.area][0]++;});
+  const pct=Math.round(pts/tot*1000)/10,pass=pts/tot>=0.65;
+  const z=store.get();z.exam=z.exam||{};z.exam.best=Math.max(z.exam.best||0,Math.round(pct));z.exam.last=pct;store.set(z);
+  const review=EX.qs.map((q,i)=>{const ok=EX.ans[i]!==undefined&&q.opts[EX.ans[i]].ok;const you=EX.ans[i]===undefined?'No answer':q.opts[EX.ans[i]].t;const right=q.opts.find(o=>o.ok).t;
+    return `<div class="card"><div class="lab">${ok?'✅ Correct':'❌ Not correct'} · ${q.area} · K${q.k}</div><b>${i+1}. ${q.q}</b><div class="fb"><b>Your answer:</b> ${you}<br><b>Correct answer:</b> ${right}<br>${q.w}</div></div>`;}).join('');
+  $('#main').innerHTML=`<h2>🎓 Exam result</h2><div class="card ${pass?'tip':'warn'}"><b>${pts} of ${tot} points (${pct}%).</b> ${pass?'✅ Above the usual pass mark of about 65%.':'Below the usual pass mark of about 65%. Review the explanations below and try again.'}<br><br><b>By area:</b><br>${Object.keys(areas).map(a=>`${a}: ${areas[a][0]} of ${areas[a][1]}`).join('<br>')}</div><button class="btn" id="ex_again">Try a new exam</button><button class="btn alt" id="ex_back">Back to practice</button><h3>Review</h3>${review}`;
+  EX=null;window.scrollTo(0,0);
+  $('#ex_again').onclick=()=>showPractice('exam');$('#ex_back').onclick=()=>showPractice('mixed');
+}
 
 // ---------- print edition (used to make the PDF: add ?print=1 to the address)
 function staticize(sec,c){
@@ -2064,7 +2158,7 @@ function renderPrint(){
   cover.innerHTML=`<div><div class="bot">🤖</div><h1>AI for QA Testers</h1><p class="csub">A hands-on book that explains AI, LLMs, agentic AI and AI testing in plain language, written for QA testers.</p><p>PDF study edition</p><p class="curl">Interactive edition with exercises and a practice tab:<br><a href="${PUB_URL}">${PUB_URL}</a></p><p class="curl" style="font-size:9.5pt;color:#555">© 2026 Evaristo Padilla. Text and exercises are licensed under CC BY 4.0. You may share and adapt them with credit.</p></div>`;
   main.appendChild(cover);
   const toc=document.createElement('section');toc.className='ptoc';
-  toc.innerHTML='<h2>Contents</h2><ol style="list-style:none;padding:0">'+chapters.map((c,i)=>`<li><a href="#p${i}">${c.t}</a></li>`).join('')+'<li><a href="#pa">Appendix: Practice questions with answers</a></li></ol><p class="fb">Parts of the book that need clicking, such as calculators and mock chatbots, are marked "Interactive in the web edition". Answers are shown where they fit.</p>';
+  toc.innerHTML='<h2>Contents</h2><ol style="list-style:none;padding:0">'+chapters.map((c,i)=>`<li><a href="#p${i}">${c.t}</a></li>`).join('')+'<li><a href="#pa">Appendix: Practice questions and exam-style scenarios with answers</a></li></ol><p class="fb">Parts of the book that need clicking, such as calculators and mock chatbots, are marked "Interactive in the web edition". Answers are shown where they fit.</p>';
   main.appendChild(toc);
   chapters.forEach((c,i)=>{const sec=document.createElement('section');sec.className='pchap';sec.id='p'+i;sec.innerHTML=pfix(c.html());main.appendChild(sec);
     wireQuiz(sec,quizDefs);if(c.wire)c.wire(sec);if(c.extra)c.extra(sec);wireShow(sec);staticize(sec,c);});
@@ -2074,6 +2168,9 @@ function renderPrint(){
     qs.forEach((q,k)=>{const r=k%q.o.length;const rot=q.o.map((_,j)=>q.o[(j-r+q.o.length)%q.o.length]);
       h+=`<div class="card"><b>${k+1}. ${q.q}</b><ol type="A">${rot.map((t,j)=>`<li>${t}${j===r?' <b class="tick">✓</b>':''}</li>`).join('')}</ol><div class="fb"><b>Answer: ${'ABCD'[r]}.</b> ${q.w}</div></div>`;});
     if(PT[n])h+='<div class="card"><div class="lab">Try it yourself</div><ul>'+PT[n].map(t=>`<li>${t}</li>`).join('')+'</ul></div>';}
+  h+=`<h2>Exam-style scenario questions with answers</h2><p>Original questions in the style of the ISTQB AI exams. K2 means understand and K3 means apply. They are not official ISTQB questions.</p>`;
+  XQ.forEach((q,k)=>{const r=k%q.o.length;const rot=q.o.map((_,j)=>q.o[(j-r+q.o.length)%q.o.length]);
+    h+=`<div class="card"><div class="lab">${q.label}</div><b>${k+1}. ${q.q}</b><ol type="A">${rot.map((t,j)=>`<li>${t}${j===r?' <b class="tick">✓</b>':''}</li>`).join('')}</ol><div class="fb"><b>Answer: ${'ABCD'[r]}.</b> ${q.w}</div></div>`;});
   ap.innerHTML=h;main.appendChild(ap);
   document.title='AI for QA Testers (PDF edition)';
 }
@@ -2383,6 +2480,7 @@ function addHero(m,i){
   m.insertAdjacentHTML('afterbegin',`<div class="hero tts-ignore"><span class="pill">${partOf(i)}</span><span class="pill soft">≈ ${mins} min with activities</span>${done?'<span class="pill ok">✓ Done</span>':''}</div>`);
 }
 function uiAfterGo(i,m){
+  if(EX&&EX.iv)clearInterval(EX.iv);EX=null;
   const c=chapters[i];addHero(m,i);
   setCrumb(/^\d+\./.test(c.t)?`Chapter ${parseInt(c.t)} of ${NUMCH()} · ${c.t.replace(/^\d+\.\s*/,'')}`:c.t);
   $('#listenbtn').hidden=!TTS.ok;
@@ -2390,6 +2488,7 @@ function uiAfterGo(i,m){
   applyMenu();ttsOnNavigate();
 }
 function uiAfterPractice(){
+  if(EX&&EX.iv)clearInterval(EX.iv);EX=null;
   setCrumb('Practice tab · extra questions and tasks');$('#listenbtn').hidden=true;ttsStop();
   if(isMobile())document.body.classList.remove('menu-open');applyMenu();
 }
