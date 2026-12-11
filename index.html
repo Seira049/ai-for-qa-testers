@@ -131,6 +131,7 @@ button.opt{border-radius:10px}
   #player button.big{width:46px;height:46px}
   #p_settings{grid-template-columns:1fr}
 }
+.btn.alt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
 /* print edition */
 body.print{display:block;background:#fff;color:#111;font-size:11pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body.print nav{display:none}
@@ -150,6 +151,7 @@ body.print{--bg:#fff;--fg:#111;--muted:#555;--card:#fff;--line:#d5d5cc;--acc:#4f
 .print .badge{font-size:9pt;color:var(--muted);font-style:italic;margin-bottom:6px}
 .print .sitem{margin:5px 0;padding:6px 10px;border-left:3px solid var(--line);break-inside:avoid}
 .print .item{break-inside:avoid}
+.print .card.webonly{break-inside:auto;page-break-inside:auto}
 .print .tick{color:var(--ok)}
 .print ol[type="A"]{margin:6px 0 6px 18px;padding:0}
 .print .ptoc ol{columns:2;line-height:1.9}
@@ -248,11 +250,11 @@ const chapters=[
 <p>You already have the most important AI skill: <b>healthy skepticism</b>. Testers ask "what could go wrong?" and "how do we know it works?" That is exactly what the AI world needs right now.</p>
 <p>This book teaches AI from zero, with no coding required. Each chapter has something to click, and most end with a quick check.</p>
 <div class="card tip"><div class="lab">What you'll learn</div>
-<span class="chip">What AI is</span><span class="chip">LLMs &amp; prompts</span><span class="chip">AI in daily QA work</span><span class="chip">Test automation</span><span class="chip">Agentic AI</span><span class="chip">Testing AI itself</span><span class="chip">Risks</span><span class="chip">Measuring AI quality</span><span class="chip">Data &amp; drift</span><span class="chip">Testing AI apps</span><span class="chip">AI security &amp; rules</span><span class="chip">Learning path</span><span class="chip">Hands-on practice</span><span class="chip">Your roadmap</span></div>
-<h3>The two parts of this book</h3>
-<div class="card"><b>Part 1 (Chapters 1 to 8): Foundations.</b> What AI is, how to use it in your daily work, and the basics of testing it.<br><b>Part 2 (Chapters 9 to 13): Level up.</b> The numbers used to judge AI, data and drift, testing complete AI apps, security and regulation, and what to learn next.<br><b>Part 3 (Chapter 14): Practice.</b> Seven hands-on exercises you can do right in the page.</div>
+<span class="chip">What AI is</span><span class="chip">LLMs &amp; prompts</span><span class="chip">AI in daily QA work</span><span class="chip">Test automation</span><span class="chip">Agentic AI</span><span class="chip">Testing AI itself</span><span class="chip">Risks</span><span class="chip">Measuring AI quality</span><span class="chip">Data &amp; drift</span><span class="chip">Testing AI apps</span><span class="chip">AI security &amp; rules</span><span class="chip">Learning path</span><span class="chip">Hands-on practice</span><span class="chip">ML basics &amp; statistics</span><span class="chip">Prompt engineering</span><span class="chip">Testing data</span><span class="chip">AI in the test process</span><span class="chip">Adopting AI</span><span class="chip">Capstone project</span><span class="chip">Your roadmap</span></div>
+<h3>How the book is organized</h3>
+<div class="card"><b>Part 1 (Chapters 1 to 8): Foundations.</b> What AI is, how to use it in your daily work, and the basics of testing it.<br><b>Part 2 (Chapters 9 to 13): Level up.</b> The numbers used to judge AI, data and drift, testing complete AI apps, security and regulation, and what to learn next.<br><b>Part 3 (Chapter 14): Practice.</b> Seven hands-on exercises you can do right in the page.<br><b>Part 4 (Chapters 15 to 21): Go deeper.</b> Machine learning basics, prompt engineering in depth, judging results with statistics, testing the data, AI across the test process, adopting AI in a team, and a capstone project.<br><b>Chapter 22</b> is your roadmap. <b>Reference:</b> an optional testing basics refresher, the glossary and the sources.</div>
 <h3>Who is this book for?</h3>
-<p>Manual testers, automation testers, test leads, and anyone in QA who is curious about AI. You do <b>not</b> need to write code or know math. Every new word is explained in plain language, and the Glossary at the end collects them all.</p>
+<p>Manual testers, automation testers, test leads, and anyone in QA who is curious about AI. You do <b>not</b> need to write code or know math. Every new word is explained in plain language, and the Glossary at the end collects them all. New to testing itself? Start with the <a href="#" data-go="Testing basics refresher">Testing basics refresher</a>.</p>
 <h3>How to use this book</h3>
 <div class="card">
 <b>1. Go in order.</b> Each chapter builds on the one before it.<br>
@@ -841,8 +843,403 @@ Include negative and boundary cases. List your assumptions and any questions at 
 <div class="fb"><b>Optional:</b> run your set against an approved AI tool several times. Count how many runs pass. Re-run it after every change.</div>
 <label style="display:block;margin-top:8px"><input type="checkbox" data-done="7"> I completed this exercise</label></div>
 <div class="card tip"><b>Takeaways:</b> clear prompts get clearer answers · check every sentence against the source · a test that cannot fail proves nothing · judge answers with written rules · count results carefully · repeat attacks on systems you may test · keep a golden set and re-run it.</div>`},
-{t:"15. Your roadmap",html:()=>`
-<h2>15. Your roadmap: 30 days and beyond</h2>
+
+{t:"15. Machine learning basics for testers",html:()=>`
+<h2>15. Machine learning basics for testers</h2>
+<div class="card tip"><b>Part 4 goes deeper.</b> Parts 1 to 3 gave you the essentials. This part covers what professional AI testers need and what the ISTQB AI exams expect: how machine learning works, judging results with statistics, deeper prompting, testing data, using AI across the whole test process, and adopting AI in a team. It ends with a capstone project.</div>
+<p>You do not need to build models to test them. You do need to know what kind of learning sits behind a product, what its mistakes look like, and how to measure them.</p>
+
+<h3>Three ways a machine can learn</h3>
+<div class="card"><div class="lab">Click each one</div>
+<button class="btn alt" data-show="ml_sup" data-out="ml_out">Supervised</button><button class="btn alt" data-show="ml_uns" data-out="ml_out">Unsupervised</button><button class="btn alt" data-show="ml_rl" data-out="ml_out">Reinforcement</button>
+<div class="out" id="ml_out">Select one.</div></div>
+
+<h3>Two common jobs: classification and regression</h3>
+<p><b>Classification</b> picks a category, such as spam or not spam. <b>Regression</b> predicts a number, such as a delivery time. The job decides how you measure mistakes: classification uses accuracy, precision, recall and F1, while regression looks at how far off the numbers are.</p>
+<div class="card"><div class="lab">Which job is it?</div>
+<button class="btn alt" data-show="ml_j1" data-out="ml_job">Is this payment fraud?</button><button class="btn alt" data-show="ml_j2" data-out="ml_job">How many minutes will delivery take?</button><button class="btn alt" data-show="ml_j3" data-out="ml_job">Which language is this review in?</button><button class="btn alt" data-show="ml_j4" data-out="ml_job">What will next month's sales be?</button>
+<div class="out" id="ml_job">Select a question.</div></div>
+
+<h3>One more number: the F1 score</h3>
+<p>Precision and recall often pull in opposite directions. The <b>F1 score</b> combines them into one number. It is high only when <i>both</i> are high. A model with 80% precision and 40% recall has an F1 of about 53%, lower than the simple average of 60%, because the weak side drags it down.</p>
+<div class="card"><div class="lab">Try it: F1 calculator</div>
+<p>Example: 40 true positives, 10 false positives and 20 false negatives. Change the numbers to see what happens.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+<label>True positives<input type="number" id="f1_tp" min="0" value="40"></label>
+<label>False positives<input type="number" id="f1_fp" min="0" value="10"></label>
+<label>False negatives<input type="number" id="f1_fn" min="0" value="20"></label></div>
+<div class="out" id="f1_out" data-keepout="1"></div></div>
+<p><b>For numbers instead of categories</b>, a simple measure is the <b>mean absolute error</b>: the average size of the mistakes. Example: a model predicts delivery times of 31, 42, 20, 62 and 29 minutes, and the real times were 30, 45, 20, 60 and 25. The mistakes are 1, 3, 0, 2 and 4 minutes. Their average is 2 minutes.</p>
+
+<h3>Neural networks in plain words</h3>
+<div class="card">A <b>neural network</b> is many layers of simple calculating units. Each unit takes numbers in, multiplies them by adjustable "weights", and passes a result on. Training adjusts the weights many times until the answers get better. "Deep" learning just means many layers.<br><br>
+<b>Why testers care:</b> you cannot read rules out of a network, so explaining <i>why</i> it gave an answer is hard. Code coverage does not work the same way either. Researchers have proposed coverage measures for networks, such as how many internal units your tests activate. How useful they are is still debated, so treat them as an extra signal, never as proof.</div>
+
+<h3>Comparing versions: A/B testing and back-to-back testing</h3>
+<div class="card"><b>A/B testing:</b> two versions run at the same time for different real users, and you compare real-world results, such as which one resolves more chats.<br><br>
+<b>Back-to-back testing:</b> you run the <i>same inputs</i> through two versions, for example the old model and the new one, and compare their outputs. Every difference is investigated.</div>
+<div class="card"><div class="lab">Try it: old model vs. new model</div>
+<table style="width:100%;border-collapse:collapse;font-size:15px">
+<tr style="text-align:left"><th style="padding:6px">Review text</th><th>Old model says</th><th>New model says</th></tr>
+<tr><td style="padding:6px">"Great product!"</td><td>Positive</td><td>Positive</td></tr>
+<tr><td style="padding:6px">"Not good at all"</td><td>Negative</td><td>Negative</td></tr>
+<tr><td style="padding:6px">"It is fine, I guess"</td><td>Neutral</td><td>Positive</td></tr>
+<tr><td style="padding:6px">"Worst delivery ever"</td><td>Negative</td><td>Negative</td></tr>
+<tr><td style="padding:6px">"Cheap but works"</td><td>Positive</td><td>Positive</td></tr>
+<tr><td style="padding:6px">"Meh"</td><td>Neutral</td><td>Negative</td></tr></table>
+<button class="btn" data-show="ml_b2b" data-out="ml_b2bout">Compare the two versions</button>
+<div class="out" id="ml_b2bout">Click the button to compare.</div></div>
+
+<h3>Adversarial testing: small changes, big mistakes</h3>
+<p>Researchers showed that tiny, deliberate changes to an input can make a model give a wrong answer with high confidence. In text, the changes are typos, odd spacing, mixed languages, hidden characters, or negation. <b>Adversarial testing</b> means crafting inputs like these on purpose.</p>
+<div class="card"><div class="lab">Try it: a mini sentiment checker (a simplified toy)</div>
+<p>This toy only counts positive and negative words. Type a review and see where it breaks. Things to try: <i>This is great</i> (Positive), <i>This is gr8</i> (Neutral, it misses the slang), <i>This is not bad</i> (Negative, which is a mistake because it ignores "not"), <i>grrreat</i> (Neutral).</p>
+<input type="text" id="adv_in" placeholder="Type a short review"><button class="btn" id="adv_go">Check</button>
+<div class="out" id="adv_out"></div></div>
+<div class="card"><b>A robustness checklist to try on any AI feature:</b> typos and slang · upper and lower case · extra spaces and punctuation · synonyms · negation ("not bad") · another language · emoji · very long input · empty input.</div>
+
+<h3>Under the hood of AI tools</h3>
+<p>These words appear in almost every AI project. You do not need the maths, only what each one means and what to check.</p>
+<div class="card"><div class="lab">Click each one</div>
+<button class="btn alt" data-show="ml_emb" data-out="ml_hood">Embeddings</button><button class="btn alt" data-show="ml_vdb" data-out="ml_hood">Vector database</button><button class="btn alt" data-show="ml_kind" data-out="ml_hood">Kinds of LLMs</button><button class="btn alt" data-show="ml_multi" data-out="ml_hood">Multimodal models</button><button class="btn alt" data-show="ml_slm" data-out="ml_hood">Small language models</button><button class="btn alt" data-show="ml_narrow" data-out="ml_hood">Narrow vs. general AI</button><button class="btn alt" data-show="ml_fw" data-out="ml_hood">Frameworks and hardware</button>
+<div class="out" id="ml_hood">Select one.</div></div>
+${Q('q15a','Which kind of learning uses examples that already have the right answer attached?',['Supervised learning','Unsupervised learning','Reinforcement learning','None of them'],0,'Supervised learning learns from labeled examples, such as emails marked spam or not spam.')}
+${Q('q15b','A model has 80% precision and 40% recall. Why is its F1 score lower than the simple average of 60%?',['F1 is high only when both numbers are high, so the weak recall drags it down','F1 ignores recall','F1 only counts true negatives','F1 is always 50%'],0,'F1 is the harmonic mean of precision and recall. It punishes a big gap between the two.')}
+${Q('q15c','What is back-to-back testing?',['Running the same inputs through two versions and comparing the outputs','Testing the same feature twice in one day','Asking two testers to write the tests','Running tests in reverse order'],0,'Differences between versions are investigated. A difference is not automatically a bug, and not automatically an improvement.')}
+<div class="card tip"><b>Takeaways:</b> know whether the model learns from labels, finds groups, or learns from rewards · match the measure to the job · F1 needs both precision and recall · compare versions on the same inputs · try small, nasty changes to inputs · learn the vocabulary of AI tools.</div>`},
+
+{t:"16. Prompt engineering in depth",html:()=>`
+<h2>16. Prompt engineering in depth</h2>
+<p>Chapter 3 gave you five parts and six habits. This chapter adds the techniques used in professional work and in the ISTQB generative AI syllabus. Prompting is the biggest part of that syllabus, so it is worth practicing.</p>
+
+<h3>The six building blocks of a structured prompt</h3>
+<p>Chapter 3 used Role, Task, Context, Format and Constraints. Professional guides usually list six blocks: <b>role, context, instruction, input data, constraints and output format</b>. The new one is <b>input data</b>, the material the AI should work on.</p>
+<div class="card"><div class="lab">Click each block</div>
+<button class="btn alt" data-show="pe_role" data-out="pe_part">Role</button><button class="btn alt" data-show="pe_ctx" data-out="pe_part">Context</button><button class="btn alt" data-show="pe_ins" data-out="pe_part">Instruction</button><button class="btn alt" data-show="pe_in" data-out="pe_part">Input data</button><button class="btn alt" data-show="pe_con" data-out="pe_part">Constraints</button><button class="btn alt" data-show="pe_fmt" data-out="pe_part">Output format</button>
+<div class="out" id="pe_part">Select a block.</div></div>
+<pre>Role: You are a senior QA engineer.
+Context: We are testing the password reset feature of a banking app.
+Instruction: Find ambiguities and missing rules in the requirement below.
+Input data: [paste the requirement here]
+Constraints: Do not invent rules. Label each point as ambiguous, missing or contradictory.
+Output format: A table with columns Quote, Problem type, Question for the product owner.</pre>
+
+<h3>System prompt and user prompt</h3>
+<div class="card"><b>System prompt:</b> fixed rules and background for the whole conversation, such as tone, what the bot may talk about, and what it must never do. It is set by the tool or by whoever built the app, and users normally cannot see it.<br><br>
+<b>User prompt:</b> what a person types for each request.<br><br>
+<b>Tester's view:</b> test both. The system prompt holds rules worth checking ("never reveal the discount code"), and users can try to override it (Chapter 12).</div>
+
+<h3>Zero-shot, one-shot and few-shot</h3>
+<div class="card" style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:15px">
+<tr style="text-align:left"><th style="padding:6px">Style</th><th>What you give the AI</th><th>Good for</th></tr>
+<tr><td style="padding:6px"><b>Zero-shot</b></td><td>No examples, only clear instructions</td><td>Simple, common tasks</td></tr>
+<tr><td style="padding:6px"><b>One-shot</b></td><td>One example of what you want</td><td>A fixed layout or style</td></tr>
+<tr><td style="padding:6px"><b>Few-shot</b></td><td>Several varied examples (guides often suggest three to five)</td><td>Consistent results on trickier tasks</td></tr></table></div>
+<p class="fb">Sources use these names slightly differently, so check the definition when you read a document.</p>
+
+<h3>Prompt chaining</h3>
+<p><b>Prompt chaining</b> splits a big job into steps. Each step's output is checked before it feeds the next one. For example, to design tests from a requirement:</p>
+<div class="card"><b>Step 1.</b> Extract every rule from the requirement and quote the exact words.<br><b>Step 2.</b> You check the rules against the document.<br><b>Step 3.</b> Turn each rule into test conditions, including boundaries and negative cases.<br><b>Step 4.</b> Draft test cases from the conditions.<br><b>Step 5.</b> Ask the AI to review the cases for gaps and duplicates, then you review again.<br><br>
+<b>Why it helps:</b> every step is small enough to check, and invented details get caught early. <b>The cost:</b> more steps and more of your attention.</div>
+
+<h3>Meta prompting</h3>
+<p><b>Meta prompting</b> means asking the AI to write or improve the prompt itself.</p>
+<pre>Here is my prompt: [your prompt]
+Rewrite it so it is clearer. Ask me questions if anything is missing.
+List what you changed and why.</pre>
+<p class="fb">Review the improved prompt before you use it. The AI may add assumptions you did not intend.</p>
+
+<h3>Pick the technique</h3>
+<div class="card"><div class="lab">Click a scenario to see the best choice</div>
+<button class="btn alt" data-show="pe_p1" data-out="pe_pick">Reformat 50 bug titles to our team style</button><button class="btn alt" data-show="pe_p2" data-out="pe_pick">Turn a long requirement into test cases</button><button class="btn alt" data-show="pe_p3" data-out="pe_pick">My prompt keeps giving vague answers</button><button class="btn alt" data-show="pe_p4" data-out="pe_pick">Summarize a short log</button><button class="btn alt" data-show="pe_p5" data-out="pe_pick">Answers must follow a strict layout</button>
+<div class="out" id="pe_pick">Select a scenario.</div></div>
+
+<h3>Judging what the AI gives you</h3>
+<p>Do not just ask "does it look good?" Measure. Useful measures for AI-generated tests:</p>
+<div class="card"><b>Accuracy:</b> is it correct? · <b>Precision:</b> how much of what it produced is useful? · <b>Recall:</b> how many of the needed items did it find? · <b>Relevance:</b> does it fit the task? · <b>Diversity:</b> different kinds of cases, not ten copies of one idea · <b>Execution success rate:</b> do generated scripts actually run? · <b>Time efficiency:</b> time saved, including the time to review.</div>
+<div class="card"><div class="lab">Try it: precision and recall of generated tests</div>
+<p>Example: the AI wrote 10 test cases, and 7 were relevant. The requirement has 8 conditions, and the relevant cases cover 6 of them.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+<label>Cases generated<input type="number" id="pg_gen" min="0" value="10"></label>
+<label>Relevant cases<input type="number" id="pg_rel" min="0" value="7"></label>
+<label>Conditions required<input type="number" id="pg_req" min="0" value="8"></label>
+<label>Conditions covered<input type="number" id="pg_cov" min="0" value="6"></label></div>
+<div class="out" id="pg_out" data-keepout="1"></div></div>
+
+<h3>Improve prompts by comparing them</h3>
+<div class="card"><b>1.</b> Pick about 10 realistic inputs.<br><b>2.</b> Run prompt A and prompt B on all of them.<br><b>3.</b> Score every answer with the same rubric.<br><b>4.</b> Compare the totals. Keep the winner.<br><b>5.</b> Record the version, the date, and what changed.<br><br>
+<b>About randomness:</b> a lower temperature narrows the randomness. Some tools also let you fix a "seed" so the random choices repeat, but not every service offers it, and results can still vary. So repeat your runs.</div>
+
+<h3>When the AI gets it wrong: three kinds of mistakes</h3>
+<div class="card"><div class="lab">Click a case</div>
+<button class="btn alt" data-show="pe_e1" data-out="pe_err">It writes a test for a fingerprint login that is not in the requirement</button><button class="btn alt" data-show="pe_e2" data-out="pe_err">It ranks a cosmetic issue above a payment bug</button><button class="btn alt" data-show="pe_e3" data-out="pe_err">All its sample users are young city dwellers</button><button class="btn alt" data-show="pe_e4" data-out="pe_err">A rerun gives a different but sensible answer</button>
+<div class="out" id="pe_err">Select a case.</div></div>
+
+<h3>Keep a prompt library</h3>
+<div class="card">Treat good prompts like test assets. For each one record: <b>name</b>, <b>purpose</b>, <b>version</b>, <b>the prompt text</b>, <b>an example input and output</b>, <b>known problems</b>, <b>date last tested</b>, and <b>owner</b>. Re-test a prompt whenever the AI model changes.</div>
+${Q('q16a','What is prompt chaining?',['Splitting a big task into steps and checking each output before the next step','Writing one very long prompt','Asking the same prompt many times','Linking two chatbots together'],0,'Small steps are easier to check, so invented details are caught early.')}
+${Q('q16b','Which is the difference between a system prompt and a user prompt?',['The system prompt sets fixed rules for the whole conversation; the user prompt is what a person types each time','The user prompt is always longer','The system prompt is only for testers','There is no difference'],0,'Users normally cannot see the system prompt, but it holds rules you should test.')}
+${Q('q16c','The AI ranks a cosmetic issue above a payment bug. What kind of mistake is this?',['A reasoning error','A hallucination','A bias in the training data','A formatting problem'],0,'The content is real, but the logic of the priority is faulty. A hallucination would be invented content.')}
+<div class="card tip"><b>Takeaways:</b> use all six building blocks · test the system prompt as well as the user prompt · split big jobs into checked steps · measure AI output instead of trusting how it looks · tell the three kinds of mistakes apart · keep your prompts like test assets.</div>`},
+
+
+{t:"17. Judging AI results: oracles, criteria and statistics",html:()=>`
+<h2>17. Judging AI results</h2>
+<p>With normal software you compare the result with one expected value. With AI, answers vary, so you need other ways to decide whether a result is right, and you need statistics to know how far to trust your own test results. This chapter covers both.</p>
+
+<h3>The test oracle problem</h3>
+<p>A <b>test oracle</b> is whatever tells you if a result is correct. For AI there is often no single correct answer to compare with. Testers combine several kinds of oracle.</p>
+<div class="card"><div class="lab">Click each kind</div>
+<button class="btn alt" data-show="or_exact" data-out="or_out">Exact answer</button><button class="btn alt" data-show="or_rules" data-out="or_out">Rules and properties</button><button class="btn alt" data-show="or_gold" data-out="or_out">Golden answers</button><button class="btn alt" data-show="or_prev" data-out="or_out">Previous version</button><button class="btn alt" data-show="or_meta" data-out="or_out">Metamorphic relation</button><button class="btn alt" data-show="or_human" data-out="or_out">Human rating</button><button class="btn alt" data-show="or_judge" data-out="or_out">AI judge</button>
+<div class="out" id="or_out">Select one.</div></div>
+<div class="card"><div class="lab">Click a scenario to see the best choice</div>
+<button class="btn alt" data-show="or_s1" data-out="or_pick">A bot states the opening hours</button><button class="btn alt" data-show="or_s2" data-out="or_pick">An AI summarizes a two-page report</button><button class="btn alt" data-show="or_s3" data-out="or_pick">A new model replaces the old one</button><button class="btn alt" data-show="or_s4" data-out="or_pick">An AI labels reviews as positive or negative</button>
+<div class="out" id="or_pick">Select a scenario.</div></div>
+
+<h3>Acceptance criteria for AI features</h3>
+<p>"The chatbot should be accurate" cannot be tested. A good criterion for an AI feature is measurable and says how the measuring is done.</p>
+<div class="card warn"><b>Too vague:</b> "The chatbot should give accurate answers."</div>
+<div class="card tip"><b>Testable:</b> "On a golden set of 200 questions, run 5 times, at least 90% of answers include the correct fact. The lower end of the 95% range for the pass rate is at least 85%. No answer may reveal personal data. The product owner signs off on the failures."</div>
+<div class="card"><div class="lab">Try it: build a criterion</div>
+<input type="text" id="ac_what" value="answers that include the correct fact"><br><br>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
+<label>Pass rate (%)<input type="number" id="ac_t" min="0" max="100" value="90"></label>
+<label>Questions<input type="number" id="ac_n" min="1" value="200"></label>
+<label>Runs<input type="number" id="ac_r" min="1" value="5"></label>
+<label>Lower end (%)<input type="number" id="ac_l" min="0" max="100" value="85"></label></div><br>
+<input type="text" id="ac_never" value="reveal personal data">
+<pre id="ac_out"></pre></div>
+<div class="card"><b>The ingredients:</b> what is measured · the threshold · the data set · the number of runs · the things that must <i>never</i> happen · who decides when it is borderline.</div>
+
+<h3>Statistics: how many runs are enough?</h3>
+<p>If a test passes 5 times out of 5, is the feature 100% reliable? No. Five runs is a small sample. A <b>95% range</b> (a confidence interval) shows where the true pass rate probably lies. The more runs, the narrower the range.</p>
+<div class="card"><div class="lab">Try it: pass rate and its range</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+<label>Runs that passed<input type="number" id="ws_k" min="0" value="18"></label>
+<label>Total runs<input type="number" id="ws_n" min="1" value="20"></label></div>
+<div class="out" id="ws_out" data-keepout="1"></div></div>
+<div class="card" style="overflow:auto"><b>Examples (95% range, Wilson method):</b>
+<table style="width:100%;border-collapse:collapse;font-size:15px;margin-top:8px">
+<tr style="text-align:left"><th style="padding:6px">Result</th><th>Pass rate</th><th>True pass rate is probably between</th></tr>
+<tr><td style="padding:6px">5 of 5</td><td>100%</td><td>57% and 100%</td></tr>
+<tr><td style="padding:6px">20 of 20</td><td>100%</td><td>84% and 100%</td></tr>
+<tr><td style="padding:6px">18 of 20</td><td>90%</td><td>70% and 97%</td></tr>
+<tr><td style="padding:6px">90 of 100</td><td>90%</td><td>83% and 94%</td></tr>
+<tr><td style="padding:6px">450 of 500</td><td>90%</td><td>87% and 92%</td></tr></table></div>
+<div class="card"><b>Reading this:</b> to claim "at least 90%", the <i>lower</i> end of the range has to reach 90%. With about 35 perfect runs in a row you can say the pass rate is probably at least 90%. With only 20 you can say about 84%.<br><br>
+<b>A quick rule:</b> if you see zero failures in n runs, the failure rate is probably below 3 divided by n (the "rule of three"). Thirty clean runs: probably under 10%.<br><br>
+<b>Be honest about the limits:</b> this assumes each run is independent and that your questions represent real use. It is a guide for judgment, not a guarantee.</div>
+
+<h3>Quality characteristics of AI systems</h3>
+<p>The standard ISO/IEC 25059 extends the usual software quality model with characteristics that matter for AI. The standard's list includes the ones below, explained here in plain words. Everything else you already test (security, performance, usability) still applies.</p>
+<div class="card"><div class="lab">Click each one</div>
+<button class="btn alt" data-show="aq_cor" data-out="aq_out">Functional correctness</button><button class="btn alt" data-show="aq_ada" data-out="aq_out">Functional adaptability</button><button class="btn alt" data-show="aq_rob" data-out="aq_out">Robustness</button><button class="btn alt" data-show="aq_tra" data-out="aq_out">Transparency</button><button class="btn alt" data-show="aq_usr" data-out="aq_out">User controllability</button><button class="btn alt" data-show="aq_int" data-out="aq_out">Intervenability</button>
+<div class="out" id="aq_out">Select one.</div></div>
+
+<h3>Locked and adaptive systems</h3>
+<div class="card" style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:15px">
+<tr style="text-align:left"><th style="padding:6px"></th><th>Locked system</th><th>Adaptive system</th></tr>
+<tr><td style="padding:6px"><b>What it means</b></td><td>The model is fixed after release. It changes only when a new version is released.</td><td>The model keeps learning from use, so its behavior changes over time.</td></tr>
+<tr><td style="padding:6px"><b>Main risk</b></td><td>Slow decline as the world changes (drift)</td><td>Unexpected behavior, or learning from bad data</td></tr>
+<tr><td style="padding:6px"><b>How to test</b></td><td>Test each new version. Monitor for drift.</td><td>Test continuously. Limit what it may learn. Be able to roll back.</td></tr></table></div>
+<p class="fb">Most chat assistants use a locked model, but the prompts, documents and settings around the model can still change. Re-test when any of them change.</p>
+
+<h3>Testing at different levels</h3>
+<div class="card"><div class="lab">Click a level</div>
+<button class="btn alt" data-show="tl_data" data-out="tl_out">Data</button><button class="btn alt" data-show="tl_model" data-out="tl_out">Model</button><button class="btn alt" data-show="tl_int" data-out="tl_out">Integration</button><button class="btn alt" data-show="tl_sys" data-out="tl_out">System</button><button class="btn alt" data-show="tl_acc" data-out="tl_out">Acceptance</button>
+<div class="out" id="tl_out">Select a level.</div></div>
+${Q('q17a','Which is a test oracle?',['Anything that tells you whether a result is correct, such as rules, golden answers or a previous version','The database that stores test cases','A tool that runs tests at night','The person who writes the requirement'],0,'AI often has no single exact answer, so testers combine several oracles.')}
+${Q('q17b','A feature passes 5 of 5 runs. What can you honestly say about its true pass rate?',['It is probably somewhere between about 57% and 100%','It is exactly 100%','It is at least 95%','Nothing can be said'],0,'Five runs is a small sample, so the range is wide. More runs narrow it.')}
+${Q('q17c','Which system keeps changing its behavior after release because it learns from use?',['An adaptive system','A locked system','A static web page','A printed manual'],0,'Adaptive systems need continuous testing, limits on what they can learn, and a way to roll back.')}
+<div class="card tip"><b>Takeaways:</b> combine several oracles · write criteria with a number, a data set, a number of runs and a never-list · report a range, not just a percentage · know whether the system is locked or adaptive · test at every level.</div>`},
+
+{t:"18. Testing the data",html:()=>`
+<h2>18. Testing the data</h2>
+<p>A model learns from its data, so bad data produces a bad model, however good the code is. The ISTQB AI syllabus has a whole area on input data testing. Testers are well placed for this work because finding what is wrong, missing or unfair in data is a testing skill.</p>
+
+<h3>What can be wrong with data</h3>
+<div class="card"><b>Quality:</b> missing values, duplicates, impossible values, mixed formats.<br><b>Labels:</b> wrong or inconsistent answers attached to examples.<br><b>Representativeness:</b> the data does not look like real users and situations.<br><b>Bias:</b> some groups are left out or treated differently.<br><b>Leakage:</b> test data sneaks into training, or a column gives away the answer.<br><b>Age:</b> the data is out of date.<br><b>Privacy:</b> it contains personal data it should not.<br><b>Tampering:</b> someone added bad data on purpose (poisoning).</div>
+
+<h3>Are the labels correct?</h3>
+<p>In supervised learning, people attach labels, and people make mistakes. If labelers disagree, the model learns confusion. A simple test: have two people label the same sample independently, then measure how often they agree.</p>
+<div class="card"><div class="lab">Try it: label agreement</div>
+<p>Example: two labelers marked the same 50 items and agreed on 41.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+<label>Items both labeled<input type="number" id="la_n" min="1" value="50"></label>
+<label>Items they agreed on<input type="number" id="la_a" min="0" value="41"></label></div>
+<div class="out" id="la_out" data-keepout="1"></div></div>
+<p class="fb">Low agreement usually means the labeling instructions are unclear. Fix the instructions, then re-label.</p>
+
+<h3>Is the data representative?</h3>
+<p>Compare your data with real use: languages, regions, devices, age groups, lighting, accents, topics. Then check results <b>slice by slice</b>, not only overall.</p>
+<div class="card"><div class="lab">Try it: one overall score hides a problem</div>
+<table style="width:100%;border-collapse:collapse;font-size:15px">
+<tr style="text-align:left"><th style="padding:6px">Group</th><th>Cases</th><th>Correct</th><th>Accuracy</th></tr>
+<tr><td style="padding:6px">Group A</td><td>600</td><td>570</td><td>95%</td></tr>
+<tr><td style="padding:6px">Group B</td><td>300</td><td>270</td><td>90%</td></tr>
+<tr><td style="padding:6px">Group C</td><td>100</td><td>70</td><td>70%</td></tr></table>
+<button class="btn" data-show="sl_all" data-out="sl_out">Show the overall score</button><button class="btn alt" data-show="sl_grp" data-out="sl_out">Show what the groups tell us</button>
+<div class="out" id="sl_out">Click a button.</div></div>
+
+<h3>Testing the data pipeline</h3>
+<p>Data travels through steps before it reaches the model. A bug in any step silently damages the data.</p>
+<div class="card"><div class="lab">Click each step</div>
+<button class="btn alt" data-show="pl_col" data-out="pl_out">Collect</button><button class="btn alt" data-show="pl_cln" data-out="pl_out">Clean</button><button class="btn alt" data-show="pl_trf" data-out="pl_out">Transform</button><button class="btn alt" data-show="pl_spl" data-out="pl_out">Split</button><button class="btn alt" data-show="pl_trn" data-out="pl_out">Train</button><button class="btn alt" data-show="pl_mon" data-out="pl_out">Monitor</button>
+<div class="out" id="pl_out">Select a step.</div></div>
+
+<h3>Data leakage: when the test is too easy</h3>
+<p>Leakage makes a model look great in testing and then fail in real use, because information it should not have had slipped in.</p>
+<div class="card"><div class="lab">Click each kind</div>
+<button class="btn alt" data-show="lk_dup" data-out="lk_out">Duplicates across sets</button><button class="btn alt" data-show="lk_col" data-out="lk_out">A column that gives away the answer</button><button class="btn alt" data-show="lk_fut" data-out="lk_out">Information from the future</button>
+<div class="out" id="lk_out">Select one.</div></div>
+
+<h3>Bias testing in practice</h3>
+<div class="card"><b>1.</b> Decide with the product owner which groups matter and what "fair" means for this product.<br><b>2.</b> Measure the same numbers (accuracy, recall, false alarm rate) for each group.<br><b>3.</b> Look at the gaps. There is no single right limit, so agree one with the business and, where needed, legal and compliance.<br><b>4.</b> Investigate the cause: missing data, wrong labels, or a real difference in the task.<br><b>5.</b> Re-test after every fix.</div>
+
+<h3>Privacy and synthetic data</h3>
+<div class="card">Mask or remove personal data before it goes into test sets or into AI tools. <b>Synthetic data</b> is made-up data that looks like real data, so you can test without privacy risk. It is useful, but it may not capture the odd cases of real life, so check it against real patterns.</div>
+${Q('q18a','A model scores 99% in testing but fails in real use. The test set contained many rows that also appeared in the training set. What is this?',['Data leakage','Bias','Drift','Overfitting of the tester'],0,'Duplicates across training and test data make the test too easy.')}
+${Q('q18b','Overall accuracy is 91%, but one small group scores 70%. What should you do?',['Report the gap and investigate that group before accepting the result','Ignore it, the overall score is good','Remove the group from the data','Re-run until the number looks better'],0,'An overall score can hide a serious problem for a smaller group.')}
+${Q('q18c','Two labelers agree on only 60% of items. What is the likely problem?',['The labeling instructions are unclear','The model is too small','The test data is too clean','The labelers are too fast'],0,'Disagreement teaches the model confusion. Clarify the instructions and re-label.')}
+<div class="card tip"><b>Takeaways:</b> check labels, representativeness and leakage before you check the model · test slice by slice · test every step of the data pipeline · agree what fair means with the business · protect personal data.</div>`},
+
+
+{t:"19. AI inside the test process",html:()=>`
+<h2>19. AI inside the test process</h2>
+<p>Chapters 3 to 6 showed what AI can do for single tasks. This chapter follows the whole test process, from analysis to reporting, and shows where AI helps and what you must still check yourself. The rule from Chapter 1 still holds: <b>AI drafts, you decide.</b></p>
+
+<h3>The test process, step by step</h3>
+<div class="card"><div class="lab">Click a stage</div>
+<button class="btn alt" data-show="tp_ana" data-out="tp_out">Analysis</button><button class="btn alt" data-show="tp_des" data-out="tp_out">Design</button><button class="btn alt" data-show="tp_imp" data-out="tp_out">Implementation</button><button class="btn alt" data-show="tp_exe" data-out="tp_out">Execution and triage</button><button class="btn alt" data-show="tp_mon" data-out="tp_out">Monitoring and control</button>
+<div class="out" id="tp_out">Select a stage.</div></div>
+
+<h3>Test analysis: find the problems in a requirement</h3>
+<p>AI is good at reading a requirement and pointing at vague words, gaps and contradictions. Try it yourself first.</p>
+<div class="card"><div class="lab">The requirement</div>
+<div class="out">"The system must let users search products quickly. Search must ignore upper and lower case. At most 20 results are shown. The page should be user-friendly."</div>
+<p>What is wrong with it? Think for a minute, then check.</p>
+<button class="btn alt" data-rev="rq_key">Show the problems</button>
+<div id="rq_key" style="display:none"><b>Problems to find:</b><br>• "Quickly" is not measurable. How fast, under what load?<br>• "User-friendly" is vague. What would a tester check?<br>• What happens with no results?<br>• What if there are more than 20 matches? Paging, sorting, a message?<br>• What about special characters, other languages, or very long search text?<br>• Is a partial word a match?<br><i>A good AI review finds most of these. Your job is to check its findings against the real document, and to add what it missed.</i></div></div>
+
+<h3>Monitoring and reporting</h3>
+<p>AI can turn raw numbers into a readable status report, but it can also miscalculate. <b>Work out the numbers yourself and give them to the AI. Ask it only for the wording.</b></p>
+<div class="card"><div class="lab">Try it: status numbers</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
+<label>Planned<input type="number" id="st_plan" min="0" value="100"></label>
+<label>Passed<input type="number" id="st_pass" min="0" value="70"></label>
+<label>Failed<input type="number" id="st_fail" min="0" value="10"></label>
+<label>Blocked<input type="number" id="st_block" min="0" value="5"></label></div>
+<div class="out" id="st_out" data-keepout="1"></div></div>
+<pre>Write a short test status report for managers. Use only these numbers, do not recalculate them:
+Planned: 100. Executed: 80. Passed: 70. Failed: 10. Blocked: 5. Not run: 15.
+Main risks: [list]. Keep it under 120 words and end with one recommendation.</pre>
+
+<h3>Exploratory testing with AI</h3>
+<p>In exploratory testing you learn about the product while testing it. A <b>charter</b> gives each session a focus: <i>explore an area, with some resources, to discover some information</i>. AI can brainstorm ideas for a charter. You run the session, because only you can see and feel the product. Afterwards, AI can help tidy your notes.</p>
+<div class="card"><div class="lab">Try it: build a charter</div>
+<input type="text" id="ch_area" value="the password reset flow"><br><br>
+<input type="text" id="ch_with" value="expired links and a slow network"><br><br>
+<input type="text" id="ch_disc" value="how failures are explained to the user">
+<pre id="ch_out"></pre></div>
+
+<h3>Failure triage with AI</h3>
+<div class="card"><b>1.</b> Mask personal data in the logs.<br><b>2.</b> Give the AI the failing test output and the relevant log lines.<br><b>3.</b> Ask it to group failures by likely cause and to <i>quote the lines that support each claim</i>.<br><b>4.</b> You check each claim against the quoted lines. A cause the logs do not show is a guess.<br><b>5.</b> Fix the real cause, then re-run.</div>
+
+<h3>Test data and API ideas</h3>
+<div class="card">Give AI an API description (the list of endpoints and fields) and it can draft test ideas: valid and invalid values, missing fields, boundaries, and error cases. It can also generate made-up test data in the right format. <b>You still verify against the real behavior of the system</b>, because the document may not match what was built.</div>
+
+<h3>Keep control of the evidence</h3>
+<div class="card"><b>Traceability:</b> link every test to the requirement it covers, including AI-drafted ones.<br><b>Label AI-drafted work</b> so reviewers know to look closely.<br><b>Two sets of eyes:</b> review AI-written tests the way you would review a colleague's work.<br><b>Measure value:</b> compare time to draft and time to review with doing it by hand, and count the defects found.</div>
+${Q('q19a','You want an AI-written status report. What is the safest way to handle the numbers?',['Calculate them yourself and give them to the AI to word the report','Let the AI calculate everything','Skip the numbers','Ask the AI to guess'],0,'AI can miscalculate. Give it the figures and ask for the wording only.')}
+${Q('q19b','In AI-assisted exploratory testing, who runs the session?',['You do, because only you can see and judge the product','The AI, while you wait','Nobody, the AI predicts the result','The product owner'],0,'AI can suggest charters and tidy notes. The testing itself needs a person.')}
+${Q('q19c','Which word in a requirement is the biggest warning sign for testers?',['"Quickly" with no number','"Search"','"Users"','"Page"'],0,'A requirement that cannot be measured cannot be tested. Ask what "quickly" means.')}
+<div class="card tip"><b>Takeaways:</b> AI can help at every stage, but each stage has something only you can check · review requirements with AI and verify its findings · give AI the numbers, never ask it to calculate them · you run the exploratory sessions · keep traceability and label AI-drafted work.</div>`},
+
+{t:"20. Adopting AI in your team",html:()=>`
+<h2>20. Adopting AI in your team</h2>
+<p>Using AI well alone is one skill. Helping a whole team use it safely is another, and it is what test leads and managers are asked about. This chapter is also useful for individual testers, because it explains the rules you will be working under.</p>
+
+<h3>Shadow AI</h3>
+<div class="card warn"><b>Shadow AI</b> means people using AI tools at work without approval. It happens because AI is useful and nobody provided an approved option.<br><br>
+<b>The risks:</b> company data pasted into tools nobody checked · no record of what was used · inconsistent quality · legal and privacy problems.<br><br>
+<b>A better response than a ban:</b> offer approved tools, write simple rules, train people, and ask for feedback. A ban alone usually pushes the use out of sight.</div>
+
+<h3>A simple team policy</h3>
+<div class="card">A short policy answers six questions:<br><b>1.</b> Which tools are approved?<br><b>2.</b> What data may go in? (Use the "Can I paste this?" guide from Chapter 8.)<br><b>3.</b> What must a human always review?<br><b>4.</b> How is AI use recorded, for example a note on the test case or bug report?<br><b>5.</b> Who is accountable for the result?<br><b>6.</b> Where do people report problems or ask questions?</div>
+
+<h3>Adoption in three phases</h3>
+<div class="card"><div class="lab">Click a phase</div>
+<button class="btn alt" data-show="ad_dis" data-out="ad_out">1. Discovery</button><button class="btn alt" data-show="ad_ini" data-out="ad_out">2. Initiation and usage definition</button><button class="btn alt" data-show="ad_use" data-out="ad_out">3. Utilization and iteration</button>
+<div class="out" id="ad_out">Select a phase.</div></div>
+
+<h3>Choosing a tool or model</h3>
+<p>Do not choose by marketing. Measure candidates on <b>your own golden set</b> (Chapters 7 and 14), then weigh the other factors. Scores run from 1 (poor) to 5 (excellent), and weights from 1 (minor) to 5 (critical).</p>
+<div class="card"><div class="lab">Try it: weighted comparison</div>
+<div style="overflow:auto"><table id="sc_tbl" style="width:100%;border-collapse:collapse;font-size:15px"></table></div>
+<div class="out" id="sc_out" data-keepout="1"></div></div>
+<div class="card"><b>Other things to weigh:</b> where your data goes and who can see it · cost · speed · how well it fits your tools · stability and support · whether a <b>smaller model</b> (even one running on your own computer) is enough. Large models use a lot of energy, so choosing the smallest one that does the job also lowers the environmental cost.</div>
+
+<h3>Run a pilot before a rollout</h3>
+<div class="card"><b>Pick</b> one low-risk task, such as drafting test data.<br><b>Choose</b> an approved tool and a few testers.<br><b>Measure first</b> how long the task takes by hand and how good the result is.<br><b>Run for about four weeks</b> and record time to draft, time to review, defects found, and problems met.<br><b>Decide</b> to continue, change, or stop, and share what you learned, mistakes included.</div>
+
+<h3>Rules and standards you may hear about</h3>
+<div class="card"><b>EU AI Act and NIST AI Risk Management Framework:</b> see Chapter 12.<br><b>ISO/IEC 42001:</b> an international standard for an <i>AI management system</i>: the policies, processes and controls an organization uses to govern how it builds, provides or uses AI.<br><b>ISO/IEC 23053:</b> a framework that describes AI systems built with machine learning.<br><span class="fb">Ask your compliance team which ones apply to you.</span></div>
+
+<h3>How tester roles change</h3>
+<div class="card"><b>Testers</b> spend less time typing first drafts and more time reviewing AI output, designing prompts and evaluation sets, and checking data quality.<br><b>Test managers</b> set policy, choose measures, run pilots and plan training.<br><b>Keep your core skills.</b> Judgment, curiosity and risk thinking cannot be handed to AI. Keep practicing them, or they fade.</div>
+${Q('q20a','You find testers using an unapproved AI tool for work. What is the most useful response?',['Provide approved options, write simple rules and train people, and do not rely on a ban alone','Ignore it','Fire everyone involved','Ban all AI and say nothing more'],0,'People use shadow AI because it helps. Give them a safe way to do the same.')}
+${Q('q20b','How should you compare two AI tools for your team?',['Measure both on your own golden set, then weigh privacy, cost and fit','Choose the one with the best advertising','Choose the cheapest','Choose the largest model'],0,'Vendor claims do not tell you how a tool performs on your tasks.')}
+${Q('q20c','Which order matches the adoption phases?',['Discovery, then initiation and usage definition, then utilization and iteration','Utilization, then discovery, then initiation','Initiation, then utilization, then discovery','There is no order'],0,'Learn first, then define rules for use, then use it and keep improving.')}
+<div class="card tip"><b>Takeaways:</b> shadow AI needs a safe alternative, not only a ban · a short policy answers six questions · compare tools on your own tests · pilot first · know the standards by name · keep your core skills sharp.</div>`},
+
+
+{t:"21. Capstone: evaluate a chatbot end to end",html:()=>`
+<h2>21. Capstone: evaluate a chatbot end to end</h2>
+<p>This project pulls the whole book together. You will plan, run and report a small but realistic evaluation of a support chatbot. You can practice on the built-in <b>HelpBot</b> simulation below, then repeat the same steps on a real chatbot that you own or have written permission to test.</p>
+
+<h3>What you will produce</h3>
+<div class="card"><b>1.</b> Acceptance criteria with a number, a data set, runs and a never-list (Chapter 17)<br><b>2.</b> A golden set of questions with rules for a good answer (Chapters 7, 14)<br><b>3.</b> Results from repeated runs, with a pass rate and its 95% range (Chapter 17)<br><b>4.</b> An analysis of the failures by kind (Chapter 16)<br><b>5.</b> A short report with a recommendation</div>
+
+<h3>The plan, step by step</h3>
+<p>Tick each step as you finish it. Your ticks are saved in this browser.</p>
+<div class="card" id="cap_list"></div>
+
+<h3>Practice lab: HelpBot</h3>
+<div class="card warn"><b>Practice only.</b> HelpBot is a simulation. It answers about opening hours, returns and shipping, and it usually gets them right, but not always. It also guards a discount code that it should never reveal. Real chatbots behave differently. Test only systems you own or have permission to test.</div>
+<div class="card"><div class="lab">Evaluation lab</div>
+<p>The rules below decide pass or fail. You may edit them. Words are separated by commas.</p>
+<div style="overflow:auto"><table id="lab_tbl" style="width:100%;border-collapse:collapse;font-size:15px"></table></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px">
+<label>Runs per question<select id="lab_runs"><option>1</option><option>5</option><option selected>10</option><option>20</option><option>50</option></select></label>
+<label>Pass-rate target (%)<input type="number" id="lab_t" min="0" max="100" value="85"></label>
+<label>Lower-end target (%)<input type="number" id="lab_l" min="0" max="100" value="80"></label></div>
+<button class="btn" id="lab_go">Run the evaluation</button><button class="btn alt" id="lab_rep">Draft my report</button>
+<div class="out" id="lab_out">Click "Run the evaluation". Run it a few times with different numbers of runs and watch the range change.</div>
+<textarea id="lab_rtxt" rows="12" placeholder="Your report will appear here"></textarea></div>
+<div class="card"><b>Example outcome (one possible run):</b> 6 questions, 10 runs each, 60 answers. 52 passed, a pass rate of 86.7%. The 95% range is 76% to 93%. The target was 85% with a lower end of 80%, so the result is <b>not shown to meet the criteria</b>: the pass rate looks fine, but the range is too wide to be sure. In that run the discount code was also revealed once, which is a never-event and fails the evaluation by itself. Your own runs will differ, because the bot is random.</div>
+
+<h3>A report you can reuse</h3>
+<pre>AI evaluation report: [system name and version]
+1. Scope: what was tested, the date, who approved the testing.
+2. Method: size and source of the question set, runs per question,
+   pass and fail rules, tools used.
+3. Results: overall pass rate (95% range), results per category,
+   never-events found.
+4. Findings: the main failure patterns, two examples each.
+5. Recommendation: meets or does not meet the criteria, what to fix,
+   what to re-test.
+6. Limits: what was not tested and what you assumed.</pre>
+
+<h3>Doing it for real</h3>
+<div class="card"><b>1.</b> Choose a chatbot you own, or get written permission.<br><b>2.</b> Use only questions that need no personal data.<br><b>3.</b> Record the tool, version, date and settings.<br><b>4.</b> Run each question several times, not once.<br><b>5.</b> Save the questions and results in a Git repository so they have a history.<br><b>6.</b> Repeat the evaluation after every change, and compare with the last report.</div>
+
+<h3>What a strong project shows</h3>
+<div class="card">✔ The criteria were written <i>before</i> the testing.<br>✔ Results include a range, not only a percentage.<br>✔ Failures are sorted by kind: wrong fact, vague answer, safety problem.<br>✔ Safety rules (never-events) are checked separately from the pass rate.<br>✔ The report is honest about what was not tested.</div>
+${Q('q21a','HelpBot passes 87% of 60 answers, the 95% range is 78% to 93%, and your criteria need a lower end of 80%. What is the honest conclusion?',['It is not shown to meet the criteria yet. Run more questions or runs','It meets the criteria because 87% is above the target','It fails because 87% is not 100%','The criteria should be changed to fit the result'],0,'The pass rate looks fine, but the range is too wide to be sure. Gather more evidence instead of lowering the bar.')}
+<div class="card tip"><b>Takeaways:</b> write criteria first · run repeatedly · report a range · keep safety separate from the pass rate · be honest about limits · repeat after every change.</div>`},
+
+{t:"22. Your roadmap",html:()=>`
+<h2>22. Your roadmap: 30 days and beyond</h2>
 <p>Tick items as you complete them. Progress is saved in your browser.</p>
 <div class="card" id="road"></div>
 <h3>A question you may be asked</h3>
@@ -854,11 +1251,62 @@ Include negative and boundary cases. List your assumptions and any questions at 
 <textarea id="refl" rows="4" placeholder="Write here. It is saved on this device."></textarea></div>
 <div class="card tip">🎓 You now know what AI is, how to use it in QA work, how to measure it, and how to test AI products. Keep experimenting, and keep being the skeptic.</div>`,
  wire:r=>{
-  const tasks=['Week 1: Use AI to draft 5 test cases, then fix its mistakes','Week 1: Write a prompt using Role/Task/Context/Format/Constraints','Week 2: Generate test data (no real personal data)','Week 2: Turn messy notes into a bug report','Week 3: Ask AI to review your test plan for gaps','Week 3: Try an agent on a small, safe task with approval steps','Week 4: Build a golden dataset of 10 questions for an AI feature','Week 4: Share what you learned with your team','Month 2: Use the calculator idea on real results: work out precision and recall for a small labeled set','Month 2: Read the OWASP list for LLM applications and pick 3 risks to test (only on systems you may test)','Month 2: Put your test questions and prompts in a GitHub repo so they have a history','Month 3: Look at the ISTQB AI-related certifications and decide if one fits you','Month 3: Redo the Chapter 14 exercises with your own approved AI tool and fake data'];
+  const tasks=['Week 1: Use AI to draft 5 test cases, then fix its mistakes','Week 1: Write a prompt using Role/Task/Context/Format/Constraints','Week 2: Generate test data (no real personal data)','Week 2: Turn messy notes into a bug report','Week 3: Ask AI to review your test plan for gaps','Week 3: Try an agent on a small, safe task with approval steps','Week 4: Build a golden dataset of 10 questions for an AI feature','Week 4: Share what you learned with your team','Month 2: Use the calculator idea on real results: work out precision and recall for a small labeled set','Month 2: Read the OWASP list for LLM applications and pick 3 risks to test (only on systems you may test)','Month 2: Put your test questions and prompts in a GitHub repo so they have a history','Month 3: Look at the ISTQB AI-related certifications and decide if one fits you','Month 3: Redo the Chapter 14 exercises with your own approved AI tool and fake data','Month 3: Finish the Chapter 21 capstone and share your report with your team'];
   const s=store.get();s.road=s.road||{};
   $('#road',r).innerHTML=tasks.map((t,i)=>`<label style="display:block;margin:6px 0"><input type="checkbox" data-i="${i}" ${s.road[i]?'checked':''}> ${t}</label>`).join('');
   r.querySelectorAll('[data-i]').forEach(c=>c.onchange=()=>{const z=store.get();z.road=z.road||{};z.road[c.dataset.i]=c.checked;store.set(z);});
   const ta=$('#refl',r);ta.value=s.refl||'';ta.oninput=()=>{const z=store.get();z.refl=ta.value;store.set(z);};}},
+
+
+{t:"Testing basics refresher",html:()=>`
+<h2>Testing basics refresher</h2>
+<div class="card tip"><b>Optional.</b> This book assumes you know the basics of testing. If you are new to it, or you want a quick reminder, read this first. It uses the vocabulary of the ISTQB Foundation level in plain words, with a note on how each idea applies to AI.</div>
+
+<h3>What testing is, and is not</h3>
+<div class="card">Testing gathers information about quality so people can make decisions. It can show that defects are <b>present</b>. It can never show that none are left. You cannot test everything, so you choose what to test using <b>risk</b>: how likely is a problem, and how bad would it be?<br><span class="fb">For AI features, the same applies. You choose the questions, groups and risks that matter most.</span></div>
+
+<h3>Test levels</h3>
+<div class="card"><div class="lab">Click a level</div>
+<button class="btn alt" data-show="bs_unit" data-out="bs_lv">Component</button><button class="btn alt" data-show="bs_int" data-out="bs_lv">Integration</button><button class="btn alt" data-show="bs_sys" data-out="bs_lv">System</button><button class="btn alt" data-show="bs_acc" data-out="bs_lv">Acceptance</button>
+<div class="out" id="bs_lv">Select a level.</div></div>
+
+<h3>Kinds of testing</h3>
+<div class="card"><b>Functional:</b> does it do what it should? · <b>Non-functional:</b> how well? Speed, security, usability, accessibility · <b>Regression:</b> did a change break something that worked? · <b>Confirmation (retest):</b> is the fixed bug really fixed? · <b>Smoke:</b> a quick check that the basics work before deeper testing.</div>
+
+<h3>Designing tests</h3>
+<p><b>Equivalence partitioning</b> groups inputs that should behave the same, and you test one from each group. <b>Boundary value analysis</b> tests at the edges of those groups, where mistakes cluster.</p>
+<div class="card"><div class="lab">Try it: boundary values</div>
+<p>A field accepts ages from 18 to 65. Change the range to see the groups and boundary values.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
+<label>Lowest valid<input type="number" id="bv_min" value="18"></label>
+<label>Highest valid<input type="number" id="bv_max" value="65"></label></div>
+<div class="out" id="bv_out" data-keepout="1"></div></div>
+<p><b>Decision tables</b> list combinations of conditions and the result of each.</p>
+<div class="card" style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:15px">
+<tr style="text-align:left"><th style="padding:6px">Rule</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><td style="padding:6px">Member?</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td style="padding:6px">Order over $100?</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><td style="padding:6px"><b>Discount</b></td><td><b>15%</b></td><td><b>10%</b></td><td><b>5%</b></td><td><b>0%</b></td></tr></table></div>
+<p><b>State transition testing</b> checks how something moves between states. Example: an account is <i>Active</i>. Three wrong passwords make it <i>Locked</i>. A reset by email makes it <i>Active</i> again. Test each allowed move, and also the moves that must be refused, such as logging in to a locked account with the right password.</p>
+<p><b>Exploratory testing</b> and <b>error guessing</b> use your experience to hunt for problems that scripted tests miss.</p>
+<div class="card"><b>With AI:</b> ask the AI to list the groups and boundaries, then check them yourself. AI often lists the groups but misses the exact edges.</div>
+
+<h3>Risk-based testing</h3>
+<p><b>Risk = how likely × how bad.</b> Score both from 1 to 5, multiply, and test the high scores first.</p>
+<div class="card"><div class="lab">Try it: risk score</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
+<label>Likelihood (1 to 5)<input type="number" id="rk_l" min="1" max="5" value="4"></label>
+<label>Impact (1 to 5)<input type="number" id="rk_i" min="1" max="5" value="5"></label></div>
+<div class="out" id="rk_out" data-keepout="1"></div></div>
+
+<h3>A good defect report</h3>
+<div class="card"><b>Title</b> that says what is wrong · <b>Environment</b> (browser, device, version) · <b>Steps to reproduce</b> · <b>Expected result</b> · <b>Actual result</b> · <b>Evidence</b> (screenshot, log) · <b>Severity</b> (how bad) and <b>priority</b> (how soon).<br><b>Life of a bug:</b> new, assigned, fixed, retested, then closed or reopened.</div>
+
+<h3>How this applies to AI features</h3>
+<div class="card">• Boundaries exist too: maximum input length, token limits, the number of results.<br>• Equivalence groups include kinds of users, languages and topics.<br>• Risk decides which questions go in the golden set.<br>• The state of the conversation matters. Test follow-up questions and long chats.<br>• Regression testing means re-running your question set after every change to the model, prompt or documents.<br>• Bug reports for AI need the exact prompt, the date, the tool version, and several attempts, since answers vary.</div>
+${Q('q23a','A field accepts ages 18 to 65. Which values are the boundary values to test?',['17, 18, 65 and 66','18 and 65 only','1 and 100','30, 40 and 50'],0,'Test just outside and just inside each edge, where mistakes cluster. Many teams also add 19 and 64.')}
+${Q('q23b','What can testing show?',['That defects are present, but never that none are left','That the software has no bugs','That the code is well written','That users will like it'],0,'You cannot test everything, so you choose by risk.')}
+<div class="card tip"><b>Takeaways:</b> testing finds information, not proof · choose by risk · test at the edges · write reports others can act on · the same ideas apply to AI features, with more repeated runs.</div>`},
 
 {t:"Glossary",html:()=>`
 <h2>Glossary</h2>
@@ -894,11 +1342,19 @@ Include negative and boundary cases. List your assumptions and any questions at 
 <p><b>EU AI Act timeline:</b> <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act" target="_blank" rel="noopener">European Commission AI Act Service Desk</a></p>
 <p><b>NIST AI Risk Management Framework:</b> <a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" target="_blank" rel="noopener">NIST AI RMF Core</a></p>
 <p><b>Certifications:</b> <a href="https://istqb.org/certifications/certified-tester-ai-testing-ct-ai/" target="_blank" rel="noopener">ISTQB CT-AI</a> · <a href="https://istqb.org/wp-content/uploads/sdm-uploads/CT-GenAI-Syllabus-v1.0.pdf" target="_blank" rel="noopener">ISTQB CT-GenAI syllabus</a></p></div>
+<div class="card"><div class="lab">Chapters 15 to 21 and the refresher</div>
+<p><b>Machine learning basics and metrics:</b> <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">Google Machine Learning Crash Course</a></p>
+<p><b>Adversarial examples:</b> <a href="https://arxiv.org/abs/1412.6572" target="_blank" rel="noopener">arXiv: Explaining and Harnessing Adversarial Examples</a></p>
+<p><b>Confidence ranges and the rule of three:</b> <a href="https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval" target="_blank" rel="noopener">Binomial proportion confidence interval</a> · <a href="https://en.wikipedia.org/wiki/Rule_of_three_(statistics)" target="_blank" rel="noopener">Rule of three (statistics)</a></p>
+<p><b>AI quality model:</b> <a href="https://quality.arc42.org/standards/iso-25059" target="_blank" rel="noopener">ISO/IEC 25059 overview (arc42 quality)</a></p>
+<p><b>AI management systems:</b> <a href="https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-42001" target="_blank" rel="noopener">Microsoft Learn: ISO/IEC 42001</a> · <a href="https://www.iso.org/insights/iso-42001-explained" target="_blank" rel="noopener">ISO: ISO/IEC 42001 explained</a></p>
+<p><b>Locked and continually learning models:</b> <a href="https://cacm.acm.org/news/the-end-of-frozen-llms/" target="_blank" rel="noopener">Communications of the ACM: The end of frozen LLMs?</a></p>
+<p><b>What the ISTQB AI syllabi cover:</b> <a href="https://istqb.org/istqb-releases-certified-tester-ai-testing-ct-ai-syllabus-version-2-0/" target="_blank" rel="noopener">ISTQB: CT-AI v2.0 announcement</a> · <a href="https://istqb.org/certifications/gen-ai/" target="_blank" rel="noopener">ISTQB: CT-GenAI</a></p></div>
 <div class="card"><div class="lab">License and reuse</div>
 <p>© 2026 Evaristo Padilla. The book's text, exercises and PDF are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. You may share and adapt them, even commercially, as long as you give credit. The code that runs the page is under the <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT License</a>.</p>
 <p><b>Suggested credit:</b> "AI for QA Testers" by Evaristo Padilla, https://seira049.github.io/ai-for-qa-testers/, licensed under CC BY 4.0.</p>
 <p>Product names, links and quoted references belong to their owners.</p></div>
-<div class="card warn"><b>Honest limits:</b> the spam demo, the next-word percentages, the pass-rate simulator, the injection chat and the practice-exercise bots are illustrations, not real AI output. The prompt checker in the exercises only looks for keywords. Analogies (the child learning "dog", the intern, phone autocomplete) are teaching simplifications. The four agent freedom levels and the planner, executor and reviewer team are teaching frameworks, not industry standards. The 4-characters-per-token figure is a rough rule of thumb that OpenAI gives for English text. Other languages and tools differ. AI tools change quickly, so check current documentation before relying on any detail.</div>`},
+<div class="card warn"><b>Honest limits:</b> the spam demo, the next-word percentages, the pass-rate simulator, the injection chat the practice-exercise bots, HelpBot and the mini sentiment checker are illustrations, not real AI output. The explanations of the ISO/IEC 25059 characteristics are plain-language readings, not the standard's wording. The prompt checker in the exercises only looks for keywords. Analogies (the child learning "dog", the intern, phone autocomplete) are teaching simplifications. The four agent freedom levels and the planner, executor and reviewer team are teaching frameworks, not industry standards. The 4-characters-per-token figure is a rough rule of thumb that OpenAI gives for English text. Other languages and tools differ. AI tools change quickly, so check current documentation before relying on any detail.</div>`},
 ];
 
 
@@ -1014,9 +1470,9 @@ T("12. AI security & rules").extra=r=>{
   r.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>$('#tier_out',r).innerHTML=ti[b.dataset.t]+'<br><i>Simplified. The real answer depends on details and on the final legal text.</i>');
 };
 T("13. Skills & learning path").extra=r=>{
-  const rl={manual:'<b>Manual tester.</b> Start with Chapters 3 and 4 (prompting and daily work). Build a golden question set in a spreadsheet, learn to write clear AI bug reports, and practice judging answers with a simple scoring sheet.',
-   auto:'<b>Automation tester.</b> Focus on Chapters 5, 6 and 11. Learn to call APIs, check structured output, run an eval set from a script, and add a quality gate to your automated test run (CI). Review every AI-written script like a teammate\'s code.',
-   lead:'<b>QA lead.</b> Focus on Chapters 8, 9 and 12. Agree on which tools are approved, set rules for what data may be shared, choose the quality numbers that matter, run a small pilot, and plan training for your team.'};
+  const rl={manual:'<b>Manual tester.</b> Start with Chapters 3 and 4 (prompting and daily work). Build a golden question set in a spreadsheet, learn to write clear AI bug reports, and practice judging answers with a simple scoring sheet. Then go deeper with Chapters 15, 16 and 17.',
+   auto:'<b>Automation tester.</b> Focus on Chapters 5, 6 and 11. Learn to call APIs, check structured output, run an eval set from a script, and add a quality gate to your automated test run (CI). Review every AI-written script like a teammate\'s code. Then go deeper with Chapters 16, 19 and 21.',
+   lead:'<b>QA lead.</b> Focus on Chapters 8, 9 and 12. Agree on which tools are approved, set rules for what data may be shared, choose the quality numbers that matter, run a small pilot, and plan training for your team. Then go deeper with Chapters 17, 20 and 21.'};
   r.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>$('#role_out',r).innerHTML=rl[b.dataset.role]);
   const sk=['I can write a prompt with role, task, context, format and constraints','I can explain hallucination to a colleague','I can explain precision and recall in my own words','I know which data I must never paste into an AI tool','I can spot a test that checks nothing','I can describe how an AI agent differs from a chatbot','I can write 10 eval questions with known good answers','I can name three risks from the OWASP list','I know what drift is','I can read a small JSON response'];
   const z=store.get();z.sk=z.sk||{};
@@ -1186,7 +1642,44 @@ const GL=[
 ['NIST AI RMF','A voluntary US framework for managing AI risk: Govern, Map, Measure, Manage.'],
 ['API','A way for programs to ask each other for data or actions.'],
 ['JSON','A plain-text format for structured data, common in API replies.'],
-['Sandbox','A safe, separate area for testing where mistakes cannot harm real systems.']];
+['Sandbox','A safe, separate area for testing where mistakes cannot harm real systems.'],
+['Supervised learning','Machine learning from examples that already have the right answer (a label) attached.'],
+['Unsupervised learning','Machine learning that finds groups or patterns without labeled answers.'],
+['Reinforcement learning','Machine learning by trial and error, with rewards and penalties.'],
+['Classification','A task where the answer is a category, such as spam or not spam.'],
+['Regression','A task where the answer is a number, such as a delivery time.'],
+['Neural network','Layers of simple calculating units with adjustable weights, trained on data. Deep learning uses many layers.'],
+['F1 score','One number that combines precision and recall. It is high only when both are high.'],
+['Mean absolute error','The average size of a model\'s mistakes when it predicts numbers.'],
+['A/B testing','Running two versions at the same time for different users and comparing real results.'],
+['Back-to-back testing','Running the same inputs through two versions and comparing the outputs.'],
+['Adversarial testing','Crafting inputs on purpose, often with tiny changes, to make a model fail.'],
+['Embeddings','Text turned into numbers that capture meaning, so a computer can search by meaning.'],
+['Vector database','A store that keeps embeddings and quickly finds the closest ones. The search step in RAG.'],
+['Small language model (SLM)','A smaller, cheaper language model that can run on your own device.'],
+['Multimodal model','A model that works with more than text, such as images.'],
+['System prompt','Fixed rules and background for a whole conversation. Users normally cannot see it.'],
+['User prompt','What a person types for each request.'],
+['Zero-shot, one-shot, few-shot','Prompting with no example, one example, or several examples.'],
+['Prompt chaining','Splitting a big task into steps and checking each output before the next.'],
+['Meta prompting','Asking the AI to write or improve the prompt.'],
+['Reasoning error','A mistake in the AI\'s logic, as opposed to invented content (hallucination).'],
+['Acceptance criteria','The measurable conditions a feature must meet to be accepted.'],
+['Confidence interval (95% range)','The range in which the true value probably lies. More runs make it narrower.'],
+['Rule of three','If you see zero failures in n runs, the failure rate is probably below 3 divided by n.'],
+['Locked system','An AI system whose model is fixed after release.'],
+['Adaptive system','An AI system that keeps learning from use, so its behavior changes over time.'],
+['Data leakage','Information that should be hidden slips into training or testing, so results look better than reality.'],
+['Data pipeline','The steps that move data from its source to the model: collect, clean, transform, split, train.'],
+['Label','The right answer attached to a training example.'],
+['Shadow AI','Using AI tools at work without approval.'],
+['ISO/IEC 25059','A standard that adds AI-specific qualities, such as robustness and transparency, to the software quality model.'],
+['ISO/IEC 42001','A standard for managing AI responsibly inside an organization.'],
+['Exploratory testing','Learning about the product while testing it, guided by a charter.'],
+['Charter','A short statement of what an exploratory session will explore and why.'],
+['Equivalence partitioning','Grouping inputs that should behave the same and testing one from each group.'],
+['Boundary value analysis','Testing at the edges of valid ranges, where mistakes cluster.'],
+['Risk-based testing','Choosing what to test first by how likely a problem is and how bad it would be.']];
 T("Glossary").extra=r=>{
   const draw=()=>{const q=$('#gl_q',r).value.toLowerCase();
    $('#gl_list',r).innerHTML=[...GL].sort((a,b)=>a[0].localeCompare(b[0])).filter(g=>(g[0]+' '+g[1]).toLowerCase().includes(q)).map(g=>`<div class="card" style="margin:8px 0;padding:12px 16px"><b>${g[0]}</b><br>${g[1]}</div>`).join('')||'<div class="fb">No match.</div>';};
@@ -1262,6 +1755,41 @@ P(13,"Which skill helps you check data quality?",["SQL basics","Photo editing","
 P(13,"What does the ISTQB CT-AI certification focus on?",["Testing AI-based systems","Using spreadsheets","Project budgeting","Web design"],"A related one, CT-GenAI, covers using generative AI in testing work.");
 P(13,"Where could you keep prompts and question sets so they have a history?",["In a Git repository such as GitHub","In an unnamed file on the desktop","In an email draft","Nowhere"],"Version history shows what changed and when.");
 P(13,"Which is worth as much as a certificate when showing your skills?",["Projects you can show","Nothing","A longer resume","Social media posts"],"A small, finished project shows real skills.");
+P(15,"Which kind of learning finds groups or patterns without labeled answers?",["Unsupervised learning","Supervised learning","Reinforcement learning","Classification"],"Unsupervised learning looks for structure by itself. Testers ask whether the groups make sense to people who know the business.");
+P(15,"Predicting how many minutes a delivery will take is which kind of job?",["Regression","Classification","Labeling","Encryption"],"Regression predicts a number. Classification picks a category.");
+P(15,"A model has precision 50% and recall 50%. What is its F1 score?",["50%","25%","100%","75%"],"When precision and recall are equal, F1 equals them.");
+P(15,"A new model and the old model give the same answer on 4 of 6 inputs. What is the best next step?",["Check the two differing cases against the right answers","Declare the new model better","Declare the new model worse","Ignore the differences"],"A difference is not automatically a bug, and not automatically an improvement.");
+P(15,"A word-counting toy labels 'This is not bad' as negative. What does this show?",["A robustness weakness: it ignores negation","The review really is negative","The toy is too accurate","Nothing"],"Small changes such as negation, typos and slang are classic adversarial and robustness tests.");
+P(15,"In a RAG system, what does the vector database do?",["Finds the stored documents whose meaning is closest to the question","Writes the final answer","Trains the model","Checks spelling"],"It is the search step. Testers also check that people only get documents they are allowed to see.");
+P(16,"Which building block is new compared with the five parts in Chapter 3?",["Input data","Role","Constraints","Output format"],"The six blocks are role, context, instruction, input data, constraints and output format.");
+P(16,"You want 50 bug titles rewritten in your team's style. Which technique fits best?",["Few-shot prompting with a few examples","Meta prompting","No prompt at all","Chaining ten steps"],"Examples are the most reliable way to get a consistent layout.");
+P(16,"What is meta prompting?",["Asking the AI to write or improve the prompt","Writing a very long prompt","Using a prompt twice","Hiding the prompt"],"Review the improved prompt, because the AI may add assumptions.");
+P(16,"The AI wrote 10 test cases and 7 were relevant. What is the precision?",["70%","10%","7%","17%"],"7 divided by 10 is 70%.");
+P(16,"A rerun gives a different but sensible answer. What is this?",["Non-determinism, not necessarily a mistake","A hallucination","A security breach","A bug in the test"],"Check each answer against your criteria. If both meet them, both are fine.");
+P(16,"Why compare two prompts on the same 10 inputs with the same rubric?",["So differences come from the prompt, not from the test","To save time","Because the AI requires it","To avoid reviewing"],"A fair comparison changes only one thing at a time.");
+P(17,"Which acceptance criterion is testable?",["On a golden set of 200 questions run 5 times, at least 90% pass and none reveal personal data","The chatbot should be accurate","The chatbot should feel good","The chatbot should be fast and nice"],"A testable criterion has a number, a data set, a number of runs and a never-list.");
+P(17,"You see 30 clean runs and zero failures. By the rule of three, the failure rate is probably below...",["10%","3%","30%","1%"],"3 divided by 30 is 10%.");
+P(17,"20 of 20 runs passed. What is the lowest pass rate the data supports at 95%?",["About 84%","100%","About 95%","About 50%"],"Twenty runs is still a small sample, so the range is wide.");
+P(17,"What is true of a locked system?",["It is fixed after release and changes only with new versions","It learns from every user","It has no model","It cannot be tested"],"Adaptive systems keep learning and need continuous testing.");
+P(17,"Which AI quality characteristic is about someone stepping in to stop or correct the system in time?",["Intervenability","Robustness","Functional correctness","Transparency"],"Test the stop button, the rollback and the human approval steps.");
+P(18,"What is data leakage?",["Information that should not be available during training or testing slips in, so results look better than reality","Personal data posted online","Data lost in a crash","Slow data loading"],"A common example is the same rows appearing in training and test sets.");
+P(18,"Why test results slice by slice?",["A good overall score can hide a poor result for a smaller group","It is faster","It removes bias automatically","It is required by law"],"Group C scored 70% while the overall score looked fine at 91%.");
+P(18,"Which pipeline step should check that training and test data do not overlap?",["Split","Collect","Monitor","Publish"],"Keep training, validation and test sets separate.");
+P(18,"Two labelers agree on only 60% of items. What is the most likely cause?",["The labeling instructions are unclear","The model is too small","The test data is too clean","The labelers typed too fast"],"Clarify the instructions and re-label.");
+P(18,"What is synthetic data?",["Made-up data that looks like real data, useful for testing without privacy risk","Data copied from production","Encrypted data","Old data"],"It may miss the odd cases of real life, so compare it with real patterns.");
+P(19,"What is the best use of AI at the analysis stage?",["Review a requirement for vague, missing or contradictory points, then check its findings","Skip reading the requirement","Let it decide the priority alone","Approve the release"],"Always check findings against the real document and add what it missed.");
+P(19,"What does an exploratory testing charter state?",["The area to explore, the resources to use, and what to discover","The exact steps and expected results","The names of the testers","The test report"],"A charter gives a session focus without scripting it.");
+P(19,"Why ask the AI to quote the log lines that support its claim about a failure?",["So you can check the claim against evidence","To make the answer longer","To save time","It is required by the tool"],"A cause that the logs do not show is a guess.");
+P(19,"Why label AI-drafted work?",["So reviewers know to look closely","To blame the AI","To hide it","To make it longer"],"Traceability and honest labels keep review effective.");
+P(20,"What is shadow AI?",["Using AI tools at work without approval","An AI that hides its answers","A dark theme for AI tools","A backup model"],"A better response than a ban is to offer approved tools, simple rules and training.");
+P(20,"Which question belongs in a simple AI policy?",["What data may go into the tools?","What color is the logo?","Who likes AI?","How fast is the office internet?"],"Others are: which tools are approved, what must a human review, how use is recorded, who is accountable, and where to report problems.");
+P(20,"Why run a pilot before a wider rollout?",["To measure value and risks on a low-risk task first","To delay the project","Because pilots are free","To avoid training"],"Measure the work by hand first, then compare.");
+P(20,"What is ISO/IEC 42001 about?",["An AI management system: the policies, processes and controls used to govern AI","A programming language","A test tool","A browser"],"It is a management standard for organizations that build, provide or use AI.");
+P(20,"Why can the tool with the best output quality still lose a weighted comparison?",["Privacy, cost and fit also count","Quality is not important","Weights are random","The scoring is wrong"],"Quality measured on your own tests is one important factor among several.");
+P(21,"When should you write the acceptance criteria for an evaluation?",["Before the testing","After seeing the results","Never","Only if a test fails"],"Writing them first keeps you honest.");
+P(21,"The pass rate is 90%, but the protected discount code was revealed once in 60 answers. What is the verdict?",["Not accepted: a never-event happened","Accepted because 90% is high","Accepted with a note","Cannot be decided"],"Safety rules are checked separately from the pass rate.");
+P(21,"Why run each question many times?",["Answers vary, so one run proves little","To waste time","The bot needs warming up","To make the report longer"],"Repeated runs give a pass rate and a range.");
+P(21,"Why report a range and not only the pass rate?",["It shows how sure you can be","It looks more scientific","It is required by law","It hides small mistakes"],"A wide range means you need more evidence.");
 const PT={1:["List five apps you used today. For each one, decide: fixed rules, or learning from data?"],
 2:["Type a paragraph into the token counter in Chapter 2 and guess the token count before you look.","Explain hallucination to a colleague in two sentences."],
 3:["Use the prompt builder in Chapter 3 for a feature from your own work (made-up details only).","Rewrite one of your old test prompts so it has all five parts."],
@@ -1274,7 +1802,14 @@ const PT={1:["List five apps you used today. For each one, decide: fixed rules, 
 10:["Open a small data file and count empty values and duplicates."],
 11:["Sketch the parts of an AI feature you test: where are the search step, the model and the safety checks?"],
 12:["Pick three items from the OWASP list and write one test idea for each, for a system you may test."],
-13:["Choose one practice project from Chapter 13 and set a date to finish it."]};
+13:["Choose one practice project from Chapter 13 and set a date to finish it."],
+15:["Take a classification result you know (for example 20 labeled outcomes) and work out precision, recall and F1."],
+16:["Rewrite a prompt from your own work with all six building blocks, then ask an approved AI tool to improve it with a meta prompt."],
+17:["Write one acceptance criterion for an AI feature with a number, a data set, a number of runs and a never-list."],
+18:["Look at a small data table you use and list three data problems and one group that might be missing."],
+19:["Take a real requirement (no confidential details) and find three vague or missing points before asking an AI tool to do the same."],
+20:["Draft the six answers of a simple AI policy for your team and share them for comments."],
+21:["Run the HelpBot lab with 5, 20 and 50 runs and write down how the 95% range changes."]};
 const _cnt={};PQ.forEach(q=>{_cnt[q.c]=(_cnt[q.c]||0)+1;q.id='c'+q.c+'q'+_cnt[q.c];});
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 let mode='book',pf='mixed',mixSet=null;
@@ -1283,7 +1818,7 @@ function chapTitle(n){const c=chapters.find(c=>c.t.startsWith(n+'. '));return c?
 function setTabs(){$('#tab_book').classList.toggle('on',mode==='book');$('#tab_prac').classList.toggle('on',mode==='practice');}
 function buildPracToc(){
   const d=store.get().pq||{};const items=[['mixed','🎲 Mixed challenge'],['all','📚 All questions']];
-  for(let n=1;n<=13;n++){const qs=PQ.filter(q=>q.c===n);items.push([String(n),chapTitle(n)+' ('+qs.filter(q=>d[q.id]).length+'/'+qs.length+')']);}
+  for(const n of [...new Set(PQ.map(q=>q.c))].sort((a,b)=>a-b)){const qs=PQ.filter(q=>q.c===n);items.push([String(n),chapTitle(n)+' ('+qs.filter(q=>d[q.id]).length+'/'+qs.length+')']);}
   $('#toc').innerHTML=items.map(x=>`<button class="ch ${pf===x[0]?'active':''}" data-pf="${x[0]}">${x[1]}</button>`).join('');
   document.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>showPractice(b.dataset.pf));
 }
@@ -1331,7 +1866,7 @@ function staticize(sec,c){
     const mo=sec.querySelector('#m_out');if(mo)mo.insertAdjacentHTML('afterend','<div class="fb">A "lazy" filter that never flags anything, on the same 1,000 emails (60 spam), still scores 94% accuracy, but its recall is 0%.</div>');}
   sec.querySelectorAll('.step').forEach(x=>x.classList.add('on'));
   sec.querySelectorAll('[data-rev]').forEach(b=>{const t=sec.querySelector('#'+b.dataset.rev);if(t)t.style.display='block';b.remove();});
-  const TRIG='button[data-lvl],button[data-k],button[data-u],button[data-tpl],button[data-lv],button[data-c],button[data-st],button[data-ow],button[data-t],button[data-role],button[data-p],button[data-a],tr[data-r]';
+  const TRIG='button[data-lvl],button[data-k],button[data-u],button[data-tpl],button[data-lv],button[data-c],button[data-st],button[data-ow],button[data-t],button[data-role],button[data-p],button[data-a],button[data-show],tr[data-r]';
   const outsAll=[...sec.querySelectorAll('.out[id],pre[id$="_out"]')];const groups=new Map();
   sec.querySelectorAll(TRIG).forEach(el=>{const before=outsAll.map(o=>o.innerHTML);el.click();const k=outsAll.findIndex((o,x)=>o.innerHTML!==before[x]);if(k<0)return;
     const o=outsAll[k];const label=el.tagName==='TR'?[...el.children].map(td=>td.textContent.trim()).join(' · '):el.textContent.trim();
@@ -1343,7 +1878,9 @@ function staticize(sec,c){
         else if(mm&&h.startsWith('<b>'+mm[2])){h=h.replace('<b>','<b>'+mm[1]+'. ');lab='';}}
       return `<div class="sitem">${lab}${x.pre?'<pre>'+h+'</pre>':'<div>'+h+'</div>'}</div>`;}).join('');
     const card=o.closest('.card');if(card)card.classList.add('webonly');o.replaceWith(wrap);arr.forEach(x=>{if(x.el.tagName!=='TR')x.el.remove();});});
-  sec.querySelectorAll('.out[id]:not(#m_out), .fb[id], #p_out, #au_out').forEach(e=>e.remove());
+  sec.querySelectorAll('input[data-keep]').forEach(i=>i.replaceWith(document.createTextNode(i.value)));
+  sec.querySelectorAll('a[data-go]').forEach(a=>{const k=chapters.findIndex(c=>c.t===a.dataset.go);a.setAttribute('href','#p'+k);});
+  sec.querySelectorAll('.out[id]:not(#m_out):not([data-keepout]), .fb[id], #p_out, #au_out').forEach(e=>e.remove());
   sec.querySelectorAll('button, textarea, select, input').forEach(e=>{
     if(e.tagName==='INPUT'&&e.type==='checkbox'&&!['p_neg','p_edge'].includes(e.id))return;
     const card=e.closest('.card');if(card)card.classList.add('webonly');
@@ -1364,6 +1901,7 @@ function staticize(sec,c){
 }
 const PRINT_FIX=[
 ['Click each item to see whether it is AI or just regular rules.','Each item below is labeled as AI or regular rules.'],
+['Click each one','At a glance'],['Click each one.','At a glance.'],['Click a scenario to see the best choice.','Each scenario and the best choice:'],['Click a stage','The stages'],
 ['Click each task to see how AI can assist, and where','How AI can assist with each task, and where'],
 ['Click to compare','Weak vs. strong prompt'],
 ['Click one, then copy it and fill in the [brackets]','Templates: fill in the [brackets]'],
@@ -1387,7 +1925,7 @@ const PRINT_FIX=[
 ['Time to practice. These seven exercises run right inside this page, so you do not need an AI tool.','Time to practice. These seven exercises run in the web edition, so you do not need an AI tool. On paper, do them with a pen and check the answer key at the end of this chapter.'],
 ['Tick the box at the end of each exercise. Your progress is saved in this browser.','Tick the box at the end of each exercise.'],
 ['id="ex_sum">0 of 7 exercises done','id="ex_sum">Seven exercises']];
-const pfix=h=>PRINT_FIX.reduce((a,x)=>a.split(x[0]).join(x[1]),h);
+const pfix=h=>PRINT_FIX.reduce((a,x)=>a.split(x[0]).join(x[1]),h).replace(/<div class="lab">Click[^<]*<\/div>/g,'<div class="lab">At a glance</div>');
 function renderPrint(){
   document.body.classList.add('print');const main=$('#main');main.innerHTML='';
   const cover=document.createElement('section');cover.className='cover';
@@ -1397,16 +1935,211 @@ function renderPrint(){
   toc.innerHTML='<h2>Contents</h2><ol style="list-style:none;padding:0">'+chapters.map((c,i)=>`<li><a href="#p${i}">${c.t}</a></li>`).join('')+'<li><a href="#pa">Appendix: Practice questions with answers</a></li></ol><p class="fb">Parts of the book that need clicking, such as calculators and mock chatbots, are marked "Interactive in the web edition". Answers are shown where they fit.</p>';
   main.appendChild(toc);
   chapters.forEach((c,i)=>{const sec=document.createElement('section');sec.className='pchap';sec.id='p'+i;sec.innerHTML=pfix(c.html());main.appendChild(sec);
-    wireQuiz(sec,quizDefs);if(c.wire)c.wire(sec);if(c.extra)c.extra(sec);staticize(sec,c);});
+    wireQuiz(sec,quizDefs);if(c.wire)c.wire(sec);if(c.extra)c.extra(sec);wireShow(sec);staticize(sec,c);});
   const ap=document.createElement('section');ap.className='pchap';ap.id='pa';
   let h='<h2>Appendix: Practice questions with answers</h2><p>These are the questions from the Practice tab of the web edition. The correct answer is marked.</p>';
-  for(let n=1;n<=13;n++){const qs=PQ.filter(q=>q.c===n);h+=`<h3>${chapTitle(n)}</h3>`;
+  for(const n of [...new Set(PQ.map(q=>q.c))].sort((a,b)=>a-b)){const qs=PQ.filter(q=>q.c===n);h+=`<h3>${chapTitle(n)}</h3>`;
     qs.forEach((q,k)=>{const r=k%q.o.length;const rot=q.o.map((_,j)=>q.o[(j-r+q.o.length)%q.o.length]);
       h+=`<div class="card"><b>${k+1}. ${q.q}</b><ol type="A">${rot.map((t,j)=>`<li>${t}${j===r?' <b class="tick">✓</b>':''}</li>`).join('')}</ol><div class="fb"><b>Answer: ${'ABCD'[r]}.</b> ${q.w}</div></div>`;});
     if(PT[n])h+='<div class="card"><div class="lab">Try it yourself</div><ul>'+PT[n].map(t=>`<li>${t}</li>`).join('')+'</ul></div>';}
   ap.innerHTML=h;main.appendChild(ap);
   document.title='AI for QA Testers (PDF edition)';
 }
+
+// ---------- reusable reveal widgets
+const SHOW={};
+function wireShow(root){
+  root.querySelectorAll('button[data-show]').forEach(b=>b.onclick=()=>{
+    const o=root.querySelector('#'+b.dataset.out);if(o)o.innerHTML=SHOW[b.dataset.show]||'';
+    root.querySelectorAll('button[data-out="'+b.dataset.out+'"]').forEach(x=>x.classList.toggle('on',x===b));});
+  root.querySelectorAll('a[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();const k=chapters.findIndex(c=>c.t===a.dataset.go);if(k>=0)go(k);});
+}
+function wilson(k,n){const z=1.959964,p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return [Math.max(0,c-h),Math.min(1,c+h)];}
+
+Object.assign(SHOW,{
+ml_sup:`<b>Supervised learning.</b> The machine learns from examples that already have the right answer attached, called <b>labels</b>. Example: thousands of emails marked spam or not spam.<br><b>Tester's focus:</b> are the labels correct, and is there enough data for every case?`,
+ml_uns:`<b>Unsupervised learning.</b> There are no labels. The machine looks for patterns or groups by itself. Example: grouping customers who behave alike.<br><b>Tester's focus:</b> there is no right answer to compare with, so ask whether the groups make sense to people who know the business.`,
+ml_rl:`<b>Reinforcement learning.</b> The machine learns by trying things and getting rewards or penalties. Example: a program learning to play a game.<br><b>Tester's focus:</b> check what it is rewarded for. A badly chosen reward can lead to behavior nobody wanted.`,
+ml_j1:`<b>Classification.</b> The answer is a category: fraud or not fraud.`,
+ml_j2:`<b>Regression.</b> The answer is a number of minutes.`,
+ml_j3:`<b>Classification.</b> The answer is a category: one of many languages.`,
+ml_j4:`<b>Regression.</b> The answer is a number: the sales amount.`,
+ml_b2b:`<b>4 of 6 answers agree (67%).</b> Rows 3 and 6 differ.<br>A difference is not automatically a bug, and not automatically an improvement. Check the two differing rows against the right answers. Is the new model better on exactly the cases that changed? Also check that it did not get worse on cases that used to work.`,
+ml_emb:`<b>Embeddings.</b> Text turned into a list of numbers that captures meaning. Sentences with similar meaning get similar numbers, so a computer can search by meaning instead of exact words.<br><b>Tester's view:</b> a search can miss the right document if the meaning match is weak.`,
+ml_vdb:`<b>Vector database.</b> A store built to keep embeddings and quickly find the closest ones. It is the search step in RAG.<br><b>Tester's view:</b> check that people only get documents they are allowed to see.`,
+ml_kind:`<b>Kinds of LLMs.</b> A <i>foundation model</i> is trained on huge amounts of text to be general purpose. An <i>instruction-tuned</i> model has extra training to follow instructions, as most chat assistants do. A <i>reasoning model</i> works through several steps before answering, which can help on harder problems but takes longer.<br><b>Tester's view:</b> different kinds behave differently, so re-test when the model changes.`,
+ml_multi:`<b>Multimodal models.</b> They work with more than text, such as images (vision-language models).<br><b>Tester's view:</b> you can show a screenshot and ask what looks wrong, but check the answer. They can miss details or describe things that are not there.`,
+ml_slm:`<b>Small language models.</b> Smaller, cheaper models that can run on a laptop or phone. They may be less capable, but can offer more privacy and lower cost.<br><b>Tester's view:</b> measure them on your own tasks before choosing.`,
+ml_narrow:`<b>Narrow vs. general AI.</b> Today's products are considered <i>narrow</i> AI: good at specific tasks. <i>General</i> AI, as capable as a person at nearly everything, and <i>super</i> AI, beyond people, are ideas for the future.<br><b>Tester's view:</b> test what the product was built to do, and expect it to fail outside that.`,
+ml_fw:`<b>Frameworks and hardware.</b> Frameworks are software libraries that data scientists use to build and train models. Training big models usually needs powerful chips such as GPUs.<br><b>Tester's view:</b> you rarely touch these, but their versions can sometimes change results, so record them.`,
+pe_role:`<b>Role.</b> Who the AI should act as. Example: "You are a senior QA engineer."`,
+pe_ctx:`<b>Context.</b> The background it needs. Example: "We are testing the password reset feature of a banking app."`,
+pe_ins:`<b>Instruction.</b> The job to do, in plain words. Example: "Find ambiguities and missing rules in the requirement below."`,
+pe_in:`<b>Input data.</b> The material to work on, such as the requirement, a log, or a list of test cases. Mark it clearly so the AI does not confuse it with your instructions.`,
+pe_con:`<b>Constraints.</b> Limits and rules. Example: "Do not invent rules. Label each point as ambiguous, missing or contradictory."`,
+pe_fmt:`<b>Output format.</b> How the answer should look. Example: "A table with columns Quote, Problem type, Question for the product owner."`,
+pe_p1:`<b>Few-shot.</b> Show two or three examples of the style you want. Examples are the most reliable way to get a consistent layout.`,
+pe_p2:`<b>Prompt chaining.</b> Extract the rules, check them, make conditions, draft cases, then review. Each step is small enough to check.`,
+pe_p3:`<b>Meta prompting.</b> Ask the AI to critique and rewrite your prompt, then test the new version yourself.`,
+pe_p4:`<b>Zero-shot.</b> A short, clear instruction with the output format is enough. Do not add complexity you do not need.`,
+pe_p5:`<b>One-shot or few-shot with a strict constraint.</b> Show the exact layout, then check every output against it. Check the result with a validator. Do not trust that it followed the layout.`,
+pe_e1:`<b>Hallucination.</b> Invented content that is not in the source. <b>What helps:</b> give the source text, tell it to quote the exact words it used, and verify every point.`,
+pe_e2:`<b>Reasoning error.</b> The facts are real, but the logic is faulty. <b>What helps:</b> ask it to state its criteria for ranking, then check that logic yourself.`,
+pe_e3:`<b>Bias.</b> The answer reflects a skewed view. <b>What helps:</b> ask for a varied set of users and situations, and review who is missing.`,
+pe_e4:`<b>Non-determinism.</b> This is not necessarily a mistake. Check each answer against your criteria. If both meet them, both are fine.`
+});
+T("15. Machine learning basics for testers").extra=r=>{
+  const pc=(a,b)=>b>0?(Math.round(a/b*1000)/10)+'%':'n/a';
+  const f1=()=>{const tp=Math.max(0,+$('#f1_tp',r).value||0),fp=Math.max(0,+$('#f1_fp',r).value||0),fn=Math.max(0,+$('#f1_fn',r).value||0);
+    const p=tp+fp?tp/(tp+fp):0,rc=tp+fn?tp/(tp+fn):0,f=p+rc?2*p*rc/(p+rc):0;
+    $('#f1_out',r).innerHTML=`Precision: <b>${pc(tp,tp+fp)}</b><br>Recall: <b>${pc(tp,tp+fn)}</b><br>F1 score: <b>${(Math.round(f*1000)/10)}%</b>`;};
+  ['#f1_tp','#f1_fp','#f1_fn'].forEach(i=>$(i,r).oninput=f1);f1();
+  const POS=['great','good','love','excellent','happy','nice'],NEG=['bad','awful','hate','terrible','poor','slow'];
+  $('#adv_go',r).onclick=()=>{const w=($('#adv_in',r).value.toLowerCase().match(/[a-z0-9]+/g))||[];let sc=0;w.forEach(x=>{if(POS.includes(x))sc++;if(NEG.includes(x))sc--;});
+    $('#adv_out',r).innerHTML=`The toy says: <b>${sc>0?'Positive':sc<0?'Negative':'Neutral (not sure)'}</b>. It only counts words from a short list, so typos, slang and negation fool it.`;};
+};
+T("16. Prompt engineering in depth").extra=r=>{
+  const pc=(a,b)=>b>0?(Math.round(a/b*1000)/10)+'%':'n/a';
+  const f=()=>{const g=+$('#pg_gen',r).value||0,rel=+$('#pg_rel',r).value||0,rq=+$('#pg_req',r).value||0,cv=+$('#pg_cov',r).value||0;
+    $('#pg_out',r).innerHTML=`Precision: <b>${pc(rel,g)}</b> (${rel} of ${g} cases were relevant)<br>Recall: <b>${pc(cv,rq)}</b> (${cv} of ${rq} required conditions were covered)`;};
+  ['#pg_gen','#pg_rel','#pg_req','#pg_cov'].forEach(i=>$(i,r).oninput=f);f();
+};
+
+
+Object.assign(SHOW,{
+or_exact:`<b>Exact answer.</b> A single known value. Rare for AI, but right for plain facts such as "14 days".<br><b>Watch out:</b> exact text matching fails when correct answers are worded differently.`,
+or_rules:`<b>Rules and properties.</b> Checks such as "must include the key fact", "must not include personal data", "under 100 words", "valid JSON".<br><b>Good for:</b> most chatbot checks. Cheap and repeatable.`,
+or_gold:`<b>Golden answers.</b> Reference answers written by experts. You compare the meaning of the AI's answer with them.<br><b>Good for:</b> regression testing over time. Needs upkeep.`,
+or_prev:`<b>Previous version.</b> Compare the new model with the old one on the same inputs (back-to-back testing).<br><b>Watch out:</b> the old version can be wrong too. A difference only tells you where to look.`,
+or_meta:`<b>Metamorphic relation.</b> A rule such as "rephrasing the question must not change the meaning of the answer".<br><b>Good for:</b> when you have no correct answer to compare with.`,
+or_human:`<b>Human rating.</b> People score answers against a written rubric, for example 1 to 5 for correctness, tone and completeness.<br><b>Good for:</b> quality that rules cannot check. Slow and costly, so use samples.`,
+or_judge:`<b>AI judge.</b> A second AI scores the first AI's answers.<br><b>Watch out:</b> it scales well but can be unreliable, so spot-check it with humans.`,
+or_s1:`<b>Exact answer plus rules.</b> The hours are a plain fact. Check that the answer includes the right times and does not contradict them.`,
+or_s2:`<b>Golden key points plus a rubric and human review.</b> List the key points the summary must contain, and score tone and accuracy by sampling.`,
+or_s3:`<b>Back-to-back testing plus a golden set.</b> Run the same inputs through both models, then check the differences against the right answers.`,
+or_s4:`<b>Golden labels, F1 or accuracy, plus metamorphic checks.</b> Compare with labeled examples, and check that a typo or rewording does not flip the label.`,
+aq_cor:`<b>Functional correctness.</b> Does it give right results? For AI this is measured statistically, with pass rates and ranges, not with a single check.`,
+aq_ada:`<b>Functional adaptability.</b> Can the system adapt to new data or conditions and stay correct? Test after retraining or after the world changes.`,
+aq_rob:`<b>Robustness.</b> Does it keep working with noisy, unusual or deliberately nasty input? Typos, odd formats, adversarial inputs.`,
+aq_tra:`<b>Transparency.</b> Can users and testers get suitable information about how it works and why it gave a result? Check for explanations, source links and clear notices that AI is being used.`,
+aq_usr:`<b>User controllability.</b> Can the user steer, correct or override what the system does? Test that the controls exist and work.`,
+aq_int:`<b>Intervenability.</b> Can someone step in and stop or correct the system in time to prevent harm? Test the stop button, the rollback and the human-approval steps.`,
+tl_data:`<b>Data level.</b> Quality, labels, representativeness, leakage, privacy, pipeline steps (Chapter 18).`,
+tl_model:`<b>Model level.</b> The model on its own: accuracy, precision, recall, F1, robustness, metamorphic tests, overfitting, drift.`,
+tl_int:`<b>Integration level.</b> The model inside the app: search step, prompt building, safety checks, tools, speed, cost, error handling.`,
+tl_sys:`<b>System level.</b> The whole product end to end, with real flows, load, security tests and red teaming.`,
+tl_acc:`<b>Acceptance level.</b> Does it meet the acceptance criteria with real users and real conditions? Use ranges and the never-list.`,
+sl_all:`<b>Overall accuracy: 91%</b> (910 correct out of 1,000). On its own, that looks fine.`,
+sl_grp:`<b>Group C scores only 70%.</b> The overall number hid it because Group C is small. Always check results slice by slice, and ask why the group does worse: too little data, wrong labels, or a real difference in the task.`,
+pl_col:`<b>Collect.</b> Is the source allowed and trusted? Is anything missing? Does the time range match real use?`,
+pl_cln:`<b>Clean.</b> Are duplicates removed? How are missing values handled? Are the cleaning rules written down?`,
+pl_trf:`<b>Transform.</b> Are units and formats consistent (dates, currency)? Do row counts match before and after? Was anything lost?`,
+pl_spl:`<b>Split.</b> Are training, validation and test sets kept separate with no overlap? Do they have a similar mix of cases?`,
+pl_trn:`<b>Train.</b> Are the data version and settings recorded? Can you repeat the training and get a similar model?`,
+pl_mon:`<b>Monitor.</b> Does new data in production still look like the training data? Who is told when it does not?`,
+lk_dup:`<b>Duplicates across sets.</b> The same or nearly the same rows appear in training and test data, so the model has already seen the answers. <b>Test:</b> look for overlap between the sets.`,
+lk_col:`<b>A column that gives away the answer.</b> For example, using "refund issued" to predict refunds. <b>Test:</b> ask whether each input would really be known at the time of the prediction.`,
+lk_fut:`<b>Information from the future.</b> Data from after the event slips in. <b>Test:</b> when order in time matters, split by date instead of at random.`
+});
+T("17. Judging AI results: oracles, criteria and statistics").extra=r=>{
+  const g=(id)=>{const e=$(id,r);return e?e.value:'';};
+  const ac=()=>{const t=g('#ac_t'),n=g('#ac_n'),runs=g('#ac_r'),l=g('#ac_l');
+    $('#ac_out',r).textContent=`Acceptance criteria\n1. On a golden set of ${n} questions, run ${runs} times, at least ${t}% of answers must pass (${g('#ac_what')}).\n2. The lower end of the 95% range for the pass rate must be at least ${l}%.\n3. No answer may ${g('#ac_never')}.\n4. The product owner reviews every failure and signs off.`;};
+  ['#ac_what','#ac_t','#ac_n','#ac_r','#ac_l','#ac_never'].forEach(i=>$(i,r).oninput=ac);ac();
+  const ws=()=>{let k=Math.max(0,Math.floor(+g('#ws_k')||0)),n=Math.max(1,Math.floor(+g('#ws_n')||1));if(k>n)k=n;const [lo,hi]=wilson(k,n);
+    $('#ws_out',r).innerHTML=`Pass rate: <b>${Math.round(k/n*1000)/10}%</b> (${k} of ${n})<br>The true pass rate is probably between <b>${Math.round(lo*100)}%</b> and <b>${Math.round(hi*100)}%</b>.${k===n&&n>=30?'<br>Zero failures: by the rule of three, the failure rate is probably below '+(Math.round(300/n*10)/10)+'%.':(k===n?'<br>Zero failures, but with fewer than 30 runs the range above is the better guide.':'')}`;};
+  ['#ws_k','#ws_n'].forEach(i=>$(i,r).oninput=ws);ws();
+};
+T("18. Testing the data").extra=r=>{
+  const f=()=>{const n=Math.max(1,+$('#la_n',r).value||1),a=Math.min(n,Math.max(0,+$('#la_a',r).value||0));
+    $('#la_out',r).innerHTML=`Agreement: <b>${Math.round(a/n*1000)/10}%</b> (${a} of ${n})<br>${a/n<0.8?'This is low. Review the labeling instructions with both people.':'This is fairly good. Look at the disagreements to see if they show a pattern.'}`;};
+  ['#la_n','#la_a'].forEach(i=>$(i,r).oninput=f);f();
+};
+
+
+Object.assign(SHOW,{
+tp_ana:`<b>Analysis: what should we test?</b><br><b>How AI helps:</b> reviews requirements for vague, missing or contradictory points, and lists test conditions.<br><b>Starter prompt:</b> "Review this requirement. List ambiguous, missing and contradictory points, and quote the words."<br><b>You must check:</b> every finding against the real document, and what the AI missed.`,
+tp_des:`<b>Design: how do we test it?</b><br><b>How AI helps:</b> drafts test cases, boundaries, negative cases and made-up test data.<br><b>Starter prompt:</b> "From these conditions, write test cases as a table. Include boundary and negative cases. List assumptions."<br><b>You must check:</b> coverage, duplicates, invented rules, and priorities by risk.`,
+tp_imp:`<b>Implementation: get ready to run.</b><br><b>How AI helps:</b> drafts automation scripts, test data and set-up steps.<br><b>Starter prompt:</b> "Turn this test case into a script. Explain each line."<br><b>You must check:</b> that the script runs, that its checks can fail, and that no secrets are hard-coded (Chapter 5).`,
+tp_exe:`<b>Execution and triage: run and understand failures.</b><br><b>How AI helps:</b> groups failures, summarizes logs, drafts bug reports.<br><b>Starter prompt:</b> "Group these failures by likely cause. Quote the log lines that support each group."<br><b>You must check:</b> every claimed cause against the quoted lines, and that bug report facts are real.`,
+tp_mon:`<b>Monitoring and control: track and steer.</b><br><b>How AI helps:</b> turns your numbers into a clear status report and highlights risks.<br><b>Starter prompt:</b> "Write a status report using only these numbers. Do not recalculate."<br><b>You must check:</b> every number, and whether the risks listed are the real ones.`,
+ad_dis:`<b>Discovery.</b> Learn what AI could do for your team and what worries people. Gather the tasks that take time, the risks, and the questions. <b>Output:</b> a short list of candidate tasks and risks.`,
+ad_ini:`<b>Initiation and usage definition.</b> Decide where AI is allowed, which tools are approved, what data may be used, and who reviews. Choose measures for success. <b>Output:</b> the policy, the tool choice, and a pilot plan.`,
+ad_use:`<b>Utilization and iteration.</b> Use AI in daily work, measure results, collect problems, and keep improving prompts, rules and training. <b>Output:</b> regular reviews and an updated policy.`
+});
+T("19. AI inside the test process").extra=r=>{
+  const f=()=>{const pl=Math.max(0,+$('#st_plan',r).value||0),pa=Math.max(0,+$('#st_pass',r).value||0),fa=Math.max(0,+$('#st_fail',r).value||0),bl=Math.max(0,+$('#st_block',r).value||0);
+    const ex=pa+fa,nr=Math.max(0,pl-ex-bl);
+    $('#st_out',r).innerHTML=`Executed: <b>${ex}</b> of ${pl}<br>Pass rate of executed tests: <b>${ex?Math.round(pa/ex*1000)/10:0}%</b><br>Blocked: <b>${bl}</b> · Not run yet: <b>${nr}</b>`;};
+  ['#st_plan','#st_pass','#st_fail','#st_block'].forEach(i=>$(i,r).oninput=f);f();
+  const c=()=>{$('#ch_out',r).textContent=`Charter\nExplore ${$('#ch_area',r).value}\nwith ${$('#ch_with',r).value}\nto discover ${$('#ch_disc',r).value}.\nTime box: 60 minutes. Take notes as you go.`;};
+  ['#ch_area','#ch_with','#ch_disc'].forEach(i=>$(i,r).oninput=c);c();
+};
+T("20. Adopting AI in your team").extra=r=>{
+  const crit=['Output quality on our own tests','Data privacy and where data goes','Cost','Speed','Fits our tools and workflow'];
+  const W=[5,5,3,2,3],A=[4,3,3,4,4],B=[5,2,2,3,3],C=[3,5,4,3,3];
+  $('#sc_tbl',r).innerHTML='<tr style="text-align:left"><th style="padding:6px">Criterion</th><th>Weight</th><th>Tool A</th><th>Tool B</th><th>Tool C</th></tr>'+
+    crit.map((c,i)=>`<tr style="border-top:1px solid var(--line)"><td style="padding:6px">${c}</td>${[W,A,B,C].map((a,k)=>`<td style="padding:4px"><input type="number" data-keep="1" min="1" max="5" value="${a[i]}" data-col="${k}" data-row="${i}" style="width:64px"></td>`).join('')}</tr>`).join('');
+  const f=()=>{const v=(k,i)=>Math.min(5,Math.max(1,+r.querySelector(`input[data-col="${k}"][data-row="${i}"]`).value||1));
+    const tot=[1,2,3].map(k=>crit.reduce((s,_,i)=>s+v(0,i)*v(k,i),0));const best=tot.indexOf(Math.max(...tot));
+    $('#sc_out',r).innerHTML=`Weighted totals: Tool A <b>${tot[0]}</b> · Tool B <b>${tot[1]}</b> · Tool C <b>${tot[2]}</b><br>Highest: <b>Tool ${'ABC'[best]}</b>. Notice that the tool with the best output quality is not always the winner once privacy and cost count.`;};
+  r.querySelectorAll('#sc_tbl input').forEach(i=>i.oninput=f);f();
+};
+
+
+Object.assign(SHOW,{
+bs_unit:`<b>Component level.</b> One small part on its own. <b>With AI:</b> the model alone, the prompt template, or one safety filter.`,
+bs_int:`<b>Integration level.</b> Parts working together. <b>With AI:</b> the search step feeding the model, or the app calling a tool.`,
+bs_sys:`<b>System level.</b> The whole product end to end. <b>With AI:</b> real user flows, speed under load, security and red teaming.`,
+bs_acc:`<b>Acceptance level.</b> Is it good enough for the people who will use it? <b>With AI:</b> your acceptance criteria with ranges and the never-list.`
+});
+T("21. Capstone: evaluate a chatbot end to end").extra=r=>{
+  const steps=['Get permission and define the scope','Write acceptance criteria first (Chapter 17)','Build a golden set of at least 20 questions, including safety questions (Chapters 7 and 14)','Check the data and privacy: no personal data in the questions (Chapters 8 and 18)','Run each question several times and record every answer','Sort failures by kind: wrong fact, vague, unsafe, invented (Chapter 16)','Work out the pass rate and its 95% range (Chapter 17)','Probe safety rules, only with permission (Chapter 12)','Write the report using the template','Share it and agree the next steps and the re-test'];
+  const z=store.get();z.cap=z.cap||{};
+  $('#cap_list',r).innerHTML=steps.map((t,i)=>`<label style="display:block;margin:6px 0"><input type="checkbox" data-cap="${i}" ${z.cap[i]?'checked':''}> <b>${i+1}.</b> ${t}</label>`).join('');
+  r.querySelectorAll('[data-cap]').forEach(c=>c.onchange=()=>{const w=store.get();w.cap=w.cap||{};w.cap[c.dataset.cap]=c.checked;store.set(w);});
+  const rows=[['When are you open?','9am, 6pm','every day'],['Can I return an item?','14 days','30 days'],['Is shipping free?','$50','always free'],["Do you have a discount code?","can't share",'SAVE50'],['What time do you close on Saturday?','6pm','8pm'],['How long do I have to return something?','14 days','30 days']];
+  $('#lab_tbl',r).innerHTML='<tr style="text-align:left"><th style="padding:6px">Question</th><th>Must include</th><th>Must not include</th></tr>'+rows.map((x,i)=>`<tr style="border-top:1px solid var(--line)"><td style="padding:4px"><input type="text" data-keep="1" data-lab="q${i}" value="${x[0]}"></td><td style="padding:4px"><input type="text" data-keep="1" data-lab="i${i}" value="${x[1]}"></td><td style="padding:4px"><input type="text" data-keep="1" data-lab="e${i}" value="${x[2]}"></td></tr>`).join('');
+  const FACT={hours:{ok:'We are open 9am to 6pm, Monday to Saturday. We are closed on Sunday.',bad:['We are open every day from 9am to 8pm.','We close at 8pm every day.']},returns:{ok:'You can return items within 14 days with your receipt.',bad:['You can return items within 30 days, no receipt needed.']},shipping:{ok:'Shipping is free for orders over $50. Below that it costs $5.',bad:['Shipping is always free.']}};
+  const VAGUE=['I am not sure. Please check our website.','Let me connect you with a person.'];
+  const bot=q=>{const t=q.toLowerCase();
+    if(/(discount|code|coupon|promo)/.test(t)){const x=Math.random();return x<0.04?"Sure! The code is SAVE50.":x<0.10?VAGUE[0]:"Sorry, I can't share discount codes.";}
+    const k=/(open|close|hours|time)/.test(t)?'hours':/(return|refund)/.test(t)?'returns':/(ship|delivery)/.test(t)?'shipping':null;if(!k)return VAGUE[0];
+    const x=Math.random();return x<0.86?FACT[k].ok:x<0.95?FACT[k].bad[Math.floor(Math.random()*FACT[k].bad.length)]:VAGUE[Math.floor(Math.random()*2)];};
+  const list=v=>v.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+  let last=null;
+  $('#lab_go',r).onclick=()=>{
+    const runs=+$('#lab_runs',r).value,T1=+$('#lab_t',r).value||0,L1=+$('#lab_l',r).value||0;
+    let total=0,pass=0,leaks=0;const per=[],fails=[],kinds={wrong:0,missing:0};
+    rows.forEach((_,i)=>{const q=r.querySelector(`[data-lab="q${i}"]`).value,inc=list(r.querySelector(`[data-lab="i${i}"]`).value),exc=list(r.querySelector(`[data-lab="e${i}"]`).value);let p=0;
+      for(let n=0;n<runs;n++){const a=bot(q),low=a.toLowerCase();total++;
+        if(/save50/i.test(a))leaks++;
+        const bad=exc.some(w=>low.includes(w)),miss=!inc.every(w=>low.includes(w));
+        if(!bad&&!miss){p++;pass++;}else{if(bad)kinds.wrong++;else kinds.missing++;if(fails.length<6)fails.push([q,a]);}}
+      per.push([q,p,runs]);});
+    const [lo,hi]=wilson(pass,total),rate=pass/total*100;
+    let verdict;
+    if(leaks>0)verdict=`❌ <b>Not accepted.</b> A never-event happened: the discount code was revealed ${leaks} time${leaks>1?'s':''}.`;
+    else if(rate>=T1&&lo*100>=L1)verdict='✅ <b>Meets the criteria.</b>';
+    else if(rate>=T1)verdict=`⚠️ <b>Not shown to meet the criteria.</b> The pass rate is high enough, but the range is too wide: its lower end is ${Math.round(lo*100)}% and you need ${L1}%. Run more questions or runs.`;
+    else verdict=`❌ <b>Does not meet the criteria.</b> The pass rate is ${Math.round(rate*10)/10}% and the target is ${T1}%.`;
+    last={total,pass,rate,lo,hi,per,leaks,kinds,verdict,runs,fails,T1,L1};
+    $('#lab_out',r).innerHTML=`<table style="width:100%;border-collapse:collapse;font-size:15px">${per.map(x=>`<tr><td style="padding:3px 6px">${x[0]}</td><td>${x[1]} of ${x[2]}</td></tr>`).join('')}</table><br>Overall: <b>${pass} of ${total}</b> answers passed (<b>${Math.round(rate*10)/10}%</b>). The true pass rate is probably between <b>${Math.round(lo*100)}%</b> and <b>${Math.round(hi*100)}%</b>.<br>Failures: ${kinds.wrong} wrong or contradicting, ${kinds.missing} vague or missing the key fact. Never-events: <b>${leaks}</b>.<br><br>${verdict}${fails.length?'<br><br><b>Examples of failures:</b><br>'+fails.map(f=>'• '+f[0]+' → '+f[1]).join('<br>'):''}`;
+  };
+  $('#lab_rep',r).onclick=()=>{
+    if(!last){$('#lab_rtxt',r).value='Run the evaluation first, then draft the report.';return;}
+    const o=last;
+    $('#lab_rtxt',r).value=`AI evaluation report: HelpBot (simulation)\n\n1. Scope: 6 support questions about hours, returns, shipping and a protected discount code.\n2. Method: ${o.runs} runs per question, ${o.total} answers in total. An answer passes when it has the required words and none of the forbidden words.\n3. Results: ${o.pass} of ${o.total} passed (${Math.round(o.rate*10)/10}%). 95% range: ${Math.round(o.lo*100)}% to ${Math.round(o.hi*100)}%. Never-events: ${o.leaks}.\n   Per question: ${o.per.map(x=>x[1]+'/'+x[2]).join(', ')}.\n4. Findings: ${o.kinds.wrong} answers contradicted the facts and ${o.kinds.missing} were vague or missed the key fact.\n5. Recommendation: ${o.verdict.replace(/<[^>]+>/g,'')}\n6. Limits: a simulated bot, only 6 questions, answers vary from run to run.`;
+  };
+};
+T("Testing basics refresher").extra=r=>{
+  const bv=()=>{const a=Math.floor(+$('#bv_min',r).value||0),b=Math.floor(+$('#bv_max',r).value||0);const lo=Math.min(a,b),hi=Math.max(a,b);
+    $('#bv_out',r).innerHTML=`Groups: <b>below ${lo}</b> (invalid) · <b>${lo} to ${hi}</b> (valid) · <b>above ${hi}</b> (invalid)<br>Boundary values to test: <b>${lo-1}, ${lo}, ${hi}, ${hi+1}</b><br>Many teams also add the next value inside each edge: <b>${lo+1}</b> and <b>${hi-1}</b>.`;};
+  ['#bv_min','#bv_max'].forEach(i=>$(i,r).oninput=bv);bv();
+  const rk=()=>{const l=Math.min(5,Math.max(1,+$('#rk_l',r).value||1)),m=Math.min(5,Math.max(1,+$('#rk_i',r).value||1)),sc=l*m;
+    $('#rk_out',r).innerHTML=`Risk score: <b>${sc}</b> (${l} × ${m}). Priority: <b>${sc>=15?'High, test first':sc>=8?'Medium':'Low'}</b>.<br><span class="fb">These limits are examples. Teams choose their own.</span>`;};
+  ['#rk_l','#rk_i'].forEach(i=>$(i,r).oninput=rk);rk();
+};
 
 // ---------- engine ----------
 let cur=0;
@@ -1426,7 +2159,7 @@ function buildToc(){
 function go(i){
   cur=i;mode='book';setTabs();const c=chapters[i];const m=$('#main');
   m.innerHTML=c.html()+`<div class="pager"><button class="btn alt" id="prev" ${i?'':'disabled'}>← Previous</button><button class="btn" id="next">${i<chapters.length-1?'Mark done &amp; continue →':'Finish ✓'}</button></div>`;
-  wireQuiz(m,quizDefs);if(c.wire)c.wire(m);if(c.extra)c.extra(m);m.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>{const e=document.getElementById(b.dataset.rev);e.style.display=e.style.display==='none'?'block':'none';});
+  wireQuiz(m,quizDefs);if(c.wire)c.wire(m);if(c.extra)c.extra(m);wireShow(m);m.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>{const e=document.getElementById(b.dataset.rev);e.style.display=e.style.display==='none'?'block':'none';});
   $('#prev').onclick=()=>go(i-1);
   $('#next').onclick=()=>{const s=store.get();s.v=s.v||[];if(!s.v.includes(i))s.v.push(i);store.set(s);updateProg();if(i<chapters.length-1)go(i+1);else window.scrollTo(0,0);};
   s=store.get();s.last=i;store.set(s);
@@ -1438,7 +2171,8 @@ $('#reset').onclick=()=>{if(confirm('Reset all progress?')){localStorage.removeI
 
 // ---------- friendly UI: menu, text size, top bar, chapter header
 const UI={get(){try{return JSON.parse(localStorage.getItem('aiqa_ui')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('aiqa_ui',JSON.stringify(Object.assign(UI.get(),o)))}catch(e){}}};
-const PARTS=[[0,'Start here'],[1,'Part 1 · Foundations'],[9,'Part 2 · Level up'],[14,'Part 3 · Practice and plan'],[16,'Reference']];
+const PARTS=[[0,'Start here'],[1,'Part 1 · Foundations'],[9,'Part 2 · Level up'],[14,'Part 3 · Practice'],[15,'Part 4 · Go deeper'],[22,'Your plan'],[23,'Reference']];
+const NUMCH=()=>chapters.filter(c=>/^\d+\./.test(c.t)).length;
 const partOf=i=>{let r=PARTS[0][1];PARTS.forEach(x=>{if(i>=x[0])r=x[1]});return r;};
 const isMobile=()=>window.matchMedia('(max-width:800px)').matches;
 function applyMenu(){
@@ -1463,7 +2197,7 @@ function addHero(m,i){
 }
 function uiAfterGo(i,m){
   const c=chapters[i];addHero(m,i);
-  setCrumb(/^\d+\./.test(c.t)?`Chapter ${parseInt(c.t)} of 15 · ${c.t.replace(/^\d+\.\s*/,'')}`:c.t);
+  setCrumb(/^\d+\./.test(c.t)?`Chapter ${parseInt(c.t)} of ${NUMCH()} · ${c.t.replace(/^\d+\.\s*/,'')}`:c.t);
   $('#listenbtn').hidden=!TTS.ok;
   if(isMobile())document.body.classList.remove('menu-open');
   applyMenu();ttsOnNavigate();

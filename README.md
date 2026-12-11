@@ -7,8 +7,9 @@ An interactive, hands-on book that teaches QA testers about AI, large language m
 
 ## What is inside
 
-- 15 chapters: foundations (what AI is, LLMs, prompting, daily QA work, test automation, agents, testing AI, risks), a "level up" part (quality metrics, data and drift, testing AI apps, security and rules, learning path), a hands-on practice chapter with seven exercises, and a 30-day roadmap
-- A **Practice** tab with 67 extra questions and tasks covering every chapter
+- 22 chapters in four parts: **Foundations** (what AI is, LLMs, prompting, daily QA work, test automation, agents, testing AI, risks), **Level up** (quality metrics, data and drift, testing AI apps, security and rules, learning path), **Practice** (seven hands-on exercises) and **Go deeper**: machine learning basics, prompt engineering in depth, judging AI results with statistics, testing the data, AI across the test process, adopting AI in a team, and a capstone project. The last chapter is a 30-day roadmap
+- An optional **Testing basics refresher** for readers who are new to testing
+- A **Practice** tab with 102 extra questions and tasks covering the chapters
 - A searchable glossary and a sources page with links to the references used
 - Quick checks, calculators, mock chatbots and checklists. Progress is saved in your browser only
 
@@ -34,6 +35,10 @@ You are welcome to reuse this book.
 - **Code in `index.html`:** [MIT License](LICENSE-CODE).
 
 Suggested credit: "AI for QA Testers" by Evaristo Padilla, https://seira049.github.io/ai-for-qa-testers/, licensed under CC BY 4.0.
+
+## How the content was checked
+
+The book was compared with the topic lists of the ISTQB CT-AI v2.0 and CT-GenAI v1.1 syllabi. It is **not** a replacement for the official syllabi or exams. It is a plain-language first step that covers the main ideas, and it adds a practical capstone project.
 
 ## A note on accuracy
 
