@@ -200,7 +200,8 @@ body.print main{padding:0;zoom:1!important}
     <div id="p_settings" hidden>
       <div><label for="p_voice">Voice</label><select id="p_voice"></select></div>
       <div><label for="p_rate">Speed</label><select id="p_rate"><option value="0.75">Very slow</option><option value="0.9">Easy pace</option><option value="1">Normal</option><option value="1.2">Fast</option><option value="1.4">Faster</option></select></div>
-      <div class="wide"><label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--fg)"><input type="checkbox" id="p_auto"> Continue to the next chapter automatically</label></div>
+      <div><label for="p_pause">Pauses at punctuation</label><select id="p_pause"><option value="0.6">Short</option><option value="1">Natural</option><option value="1.6">Long</option></select></div>
+      <div style="display:flex;align-items:flex-end"><label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--fg);margin:0 0 8px"><input type="checkbox" id="p_auto"> Go to the next chapter automatically</label></div>
       <div class="wide note" id="p_vnote"></div>
     </div>
   </div>
@@ -1503,7 +1504,7 @@ function readUnits(root){
   const units=[];
   const SKIP_TAG=new Set(['BUTTON','INPUT','TEXTAREA','SELECT','OPTION','PRE','SCRIPT','STYLE','SVG','NOSCRIPT']);
   const SKIP_SEL='.pager,.lab,.out[id],.fb[id],#nw,[data-quiz],.drag,.badge,.tts-ignore,#e5_list,#e6_log,#e7_list,#e7_out';
-  const mk=(nodes,text)=>{let raw=text.replace(/\s+/g,' ').trim();const pe=nodes[0].nodeType===1?nodes[0]:nodes[0].parentElement;if(pe&&pe.tagName==='H2')raw=raw.replace(/^(\d+)\.\s+/,'Chapter $1. ');const t=speakable(raw);if(t.length<3||!/[A-Za-z0-9]/.test(t))return;const r=document.createRange();r.setStartBefore(nodes[0]);r.setEndAfter(nodes[nodes.length-1]);units.push({text:t,range:r,el:nodes[0].nodeType===1?nodes[0]:nodes[0].parentElement});};
+  const mk=(nodes,text)=>{let raw=text.replace(/\s+/g,' ').trim();const pe=nodes[0].nodeType===1?nodes[0]:nodes[0].parentElement;if(pe&&pe.tagName==='H2')raw=raw.replace(/^(\d+)\.\s+/,'Chapter $1. ');const t=speakable(raw);if(t.length<3||!/[A-Za-z0-9]/.test(t))return;const r=document.createRange();r.setStartBefore(nodes[0]);r.setEndAfter(nodes[nodes.length-1]);const el=nodes[0].nodeType===1?nodes[0]:nodes[0].parentElement;const tg=el?el.tagName:'';units.push({text:t,range:r,el,end:tg==='H2'?1100:/^H[1-6]$/.test(tg)?850:(tg==='TR'||(el&&el.closest&&el.closest('li')))?600:760});};
   const cellText=el=>{const c=el.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith(' . '));return c.textContent;};
   const table=t=>{if(t.id)return;const heads=[...t.querySelectorAll('th')].map(x=>x.textContent.trim());
     t.querySelectorAll('tr').forEach(tr=>{const cells=[...tr.children];if(!cells.length||cells.every(c=>c.tagName==='TH'))return;
@@ -1525,10 +1526,28 @@ function readUnits(root){
   };
   walk(root);return units;
 }
-function chunkText(t){
-  let sents;try{sents=t.split(/(?<=[.!?])\s+/);}catch(e){sents=[t];}
-  const out=[];let cur='';sents.forEach(x=>{if(cur&&(cur+' '+x).length>200){out.push(cur);cur=x;}else cur=cur?cur+' '+x:x;});if(cur)out.push(cur);
-  return out.flatMap(p=>p.length<=260?[p]:(p.match(/.{1,240}(\s|$)/g)||[p]).map(x=>x.trim()).filter(Boolean));
+const PAUSE={',':190,';':340,':':340,'.':540,'!':540,'?':580};
+function segments(text,endPause){
+  const segs=[];let buf='';
+  const push=p=>{const t=buf.replace(/\s+/g,' ').trim();buf='';
+    if(t&&/[A-Za-z0-9]/.test(t))segs.push({t,p});
+    else if(segs.length&&p>segs[segs.length-1].p)segs[segs.length-1].p=p;};
+  for(let k=0;k<text.length;k++){
+    const ch=text[k],nx=text[k+1],pv=text[k-1];
+    if(PAUSE[ch]&&(nx===undefined||/\s/.test(nx))){buf+=ch;push(PAUSE[ch]);continue;}
+    if(ch==='('){push(150);continue;}
+    if(ch===')'){push(150);continue;}
+    if(ch==='—'||ch==='–'||(ch==='-'&&pv===' '&&nx===' ')){push(250);continue;}
+    buf+=ch;
+  }
+  push(endPause||760);
+  const out=[];
+  segs.forEach(sg=>{
+    if(sg.t.length<=240){out.push(sg);return;}
+    const parts=sg.t.match(/.{1,200}(\s|$)/g)||[sg.t];
+    parts.forEach((x,n)=>out.push({t:x.trim(),p:n===parts.length-1?sg.p:60}));
+  });
+  return out;
 }
 function hl(i){
   document.querySelectorAll('.tts-now').forEach(e=>e.classList.remove('tts-now'));
@@ -1551,20 +1570,26 @@ function updPlayer(){
   $('#listenbtn').textContent=on?'🎧 Player':'🔊 Listen';
 }
 function speakChunk(){
-  const tok=++TTS.tok;const synth=window.speechSynthesis;synth.cancel();
-  const u=new SpeechSynthesisUtterance(TTS.chunks[TTS.c]);
+  const seg=TTS.chunks[TTS.c];const tok=++TTS.tok;clearTimeout(TTS.gap);const synth=window.speechSynthesis;synth.cancel();
+  const u=new SpeechSynthesisUtterance(seg.t);
   const v=currentVoice();if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-US';
-  u.rate=UI.get().rate||0.9;u.pitch=1;u.volume=1;
-  u.onend=()=>{if(tok===TTS.tok)nextChunk();};
-  u.onerror=e=>{if(tok!==TTS.tok)return;if(e&&(e.error==='canceled'||e.error==='interrupted'))return;nextChunk();};
+  u.rate=UI.get().rate||0.9;u.pitch=/\?$/.test(seg.t)?1.05:1;u.volume=1;
+  u.onend=()=>{if(tok===TTS.tok)segDone(seg);};
+  u.onerror=e=>{if(tok!==TTS.tok)return;if(e&&(e.error==='canceled'||e.error==='interrupted'))return;segDone(seg);};
   setTimeout(()=>{if(tok===TTS.tok)synth.speak(u);},40);
 }
-function nextChunk(){
-  TTS.c++;if(TTS.c<TTS.chunks.length){speakChunk();return;}
+function segDone(seg){
+  const tok=TTS.tok;TTS.c++;
+  const rate=UI.get().rate||0.9;const mult=UI.get().pause||1;
+  const gap=Math.round(seg.p*mult/Math.max(.6,rate));
+  TTS.gap=setTimeout(()=>{if(tok===TTS.tok)stepOn();},gap);
+}
+function stepOn(){
+  if(TTS.c<TTS.chunks.length){speakChunk();return;}
   if(TTS.i+1<TTS.units.length)startUnit(TTS.i+1);else ttsFinish();
 }
 function startUnit(i){
-  TTS.i=i;TTS.c=0;TTS.chunks=chunkText(TTS.units[i].text);hl(i);updPlayer();
+  TTS.i=i;TTS.c=0;const u=TTS.units[i];TTS.chunks=segments(u.text,u.end);hl(i);updPlayer();
   if(TTS.state==='playing')speakChunk();
 }
 function firstVisibleUnit(){
@@ -1578,10 +1603,10 @@ function ttsStart(from){
   TTS.state='playing';fillVoices();
   const f=(from===undefined)?firstVisibleUnit():from;startUnit(Math.max(0,Math.min(f,TTS.units.length-1)));
 }
-function ttsPause(){if(TTS.state!=='playing')return;TTS.state='paused';TTS.tok++;window.speechSynthesis.cancel();updPlayer();}
+function ttsPause(){if(TTS.state!=='playing')return;TTS.state='paused';TTS.tok++;clearTimeout(TTS.gap);window.speechSynthesis.cancel();updPlayer();}
 function ttsPlay(){
   if(TTS.state==='ended'){ttsStart(0);return;}
-  if(TTS.state==='paused'){TTS.state='playing';updPlayer();speakChunk();}
+  if(TTS.state==='paused'){TTS.state='playing';updPlayer();stepOn();}
 }
 function ttsToggle(){if(TTS.state==='playing')ttsPause();else ttsPlay();}
 function ttsGo(i){
@@ -1607,7 +1632,7 @@ function fillVoices(){
   const sel=$('#p_voice');const vs=goodVoices();const saved=UI.get().voice||'';
   sel.innerHTML='<option value="">Automatic (clearest voice)</option>'+vs.map(v=>`<option value="${encodeURIComponent(v.name)}">${voiceLabel(v).replace(/</g,'&lt;')}</option>`).join('');
   sel.value=vs.some(v=>v.name===saved)?encodeURIComponent(saved):'';
-  $('#p_rate').value=String(UI.get().rate||0.9);$('#p_auto').checked=!!UI.get().auto;
+  $('#p_rate').value=String(UI.get().rate||0.9);$('#p_pause').value=String(UI.get().pause||1);$('#p_auto').checked=!!UI.get().auto;
   $('#p_vnote').textContent=vs.length?`Showing the ${vs.length} clearest English voice${vs.length>1?'s':''} on this device. Hard-to-understand novelty voices are hidden.`:'No English voices were found in this browser. Try Chrome, Edge or Safari.';
 }
 if(TTS.ok){
@@ -1623,6 +1648,7 @@ $('#p_set').onclick=()=>{const h=$('#p_settings');h.hidden=!h.hidden;$('#p_set')
 $('#p_barwrap').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();ttsGo(Math.floor((e.clientX-r.left)/r.width*TTS.units.length));};
 $('#p_voice').onchange=e=>{UI.set({voice:e.target.value?decodeURIComponent(e.target.value):''});if(TTS.state==='playing')speakChunk();};
 $('#p_rate').onchange=e=>{UI.set({rate:parseFloat(e.target.value)});if(TTS.state==='playing')speakChunk();};
+$('#p_pause').onchange=e=>UI.set({pause:parseFloat(e.target.value)});
 $('#p_auto').onchange=e=>UI.set({auto:e.target.checked});
 $('#listenbtn').onclick=()=>{if(TTS.state==='stopped')ttsStart();else{UI.set({min:false});updPlayer();}};
 

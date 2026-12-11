@@ -17,6 +17,7 @@ An interactive, hands-on book that teaches QA testers about AI, large language m
 - **Hide or show the side menu** with the ☰ button (it becomes a slide-in drawer on phones)
 - **Listen** to any page read aloud. A floating player lets you pause, jump to the previous or next paragraph, change speed, and minimize it. The paragraph being read is highlighted
 - The voice list shows only clear English voices from your device. Hard-to-understand novelty voices are hidden
+- Reading follows the punctuation: short pauses at commas, longer ones at colons and semicolons, the longest at full stops, question marks and paragraph ends. A question keeps its rising tone. You can set the pauses to Short, Natural or Long
 - Text size buttons, light and dark theme, reading progress bar
 
 Read-aloud uses your browser's built-in speech engine, so voices vary by device. Chrome, Edge and Safari work well.
