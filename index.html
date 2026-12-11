@@ -294,6 +294,10 @@ const chapters=[
 <div style="margin:8px 0 0 18px;border-left:3px solid var(--line);padding-left:12px"><b>Machine Learning (ML):</b> AI that learns patterns from data instead of following hand-written rules.
 <div style="margin:8px 0 0 18px;border-left:3px solid var(--line);padding-left:12px"><b>Deep Learning:</b> ML that uses large "neural networks" with many layers. Good at images, speech and language.
 <div style="margin:8px 0 0 18px;border-left:3px solid var(--line);padding-left:12px"><b>Generative AI:</b> deep learning that <i>creates</i> new things: text, images, code, audio. <b>LLMs</b> (like ChatGPT or Claude) are generative AI for text.</div></div></div></div>
+<h3>Two styles of AI: rules and learning</h3>
+<div class="card"><b>Symbolic (rule-based) AI</b> works from knowledge and logic that people write down as explicit rules, for example "if the order is over $100 and the customer is a member, give 15% off". Classic expert systems and decision tables are like this. It is predictable and easy to explain, but hard to build for fuzzy problems such as understanding speech or photos.<br><br>
+<b>Machine learning</b> learns its own patterns from data. It copes with fuzzy problems, but it is less predictable and harder to explain.<br><br>
+<b>Many products use both.</b> For example, fixed rules can act as guardrails around a model's answers. As a tester, ask which parts follow rules (test them like normal software) and which parts learn (test them with the methods in this book).</div>
 <h3>Where have you met AI today?</h3>
 <p>Click each item to see whether it is AI or just regular rules.</p>
 <div class="card" id="ai_today"></div>
@@ -497,6 +501,15 @@ AI can assist at every step. The most common uses are drafting scripts from plai
 <b>Wait:</b> telling the script to pause until the page is ready. Missing waits are a classic cause of flaky tests.<br>
 <b>Regression test:</b> a test that makes sure old features still work after a change.<br>
 <b>CI (continuous integration):</b> a system that runs your tests automatically whenever the code changes.</div>
+<h3>Keyword-driven tests</h3>
+<p>In a <b>keyword-driven</b> test suite, tests are written as lists of named actions called <b>keywords</b>. Each keyword is coded once by an automation engineer, and anyone can then combine keywords into tests without writing code.</p>
+<div class="card" style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:15px">
+<tr style="text-align:left"><th style="padding:6px">Step</th><th>Keyword</th><th>Value</th></tr>
+<tr><td style="padding:6px">1</td><td>Open Page</td><td>/login</td></tr>
+<tr><td style="padding:6px">2</td><td>Type Text</td><td>username, valid_user</td></tr>
+<tr><td style="padding:6px">3</td><td>Click Button</td><td>Login</td></tr>
+<tr><td style="padding:6px">4</td><td>Verify Visible</td><td>Dashboard</td></tr></table></div>
+<div class="card"><b>How AI helps:</b> turn plain-language steps into keyword rows, suggest missing keywords, and spot repeated step groups that could become one keyword.<br><b>What you check:</b> every keyword exists in your library, values are valid, and the last row is a real check that can fail. Do not let AI invent keywords that do not exist.</div>
 <h3>A safe way to use AI for automation</h3>
 <div class="card">
 <b>1.</b> Write the test idea in plain steps yourself first.<br>
@@ -677,8 +690,21 @@ ${Q('q9b','A smoke alarm goes off every time you make toast. Which number is low
 <div class="card">If the training data comes mostly from one group of people, the AI will work best for that group. For example, a voice assistant trained mostly on one accent may struggle with others.<br><br><b>Tester's habit:</b> test with different kinds of users, languages, names and situations, and compare the results across groups.</div>
 <h3>Drift: when the world moves on</h3>
 <div class="card">A model learns from past data. But the world changes: new products, new slang, new tricks from fraudsters. Quality can slowly drop even if nobody touched the code. This is called <b>drift</b> (data drift or model drift).<br><br><b>What to do:</b> keep measuring quality after launch, watch for complaints, and re-run your evaluation questions on a schedule.</div>
+<h3>Risks while a model is being built</h3>
+<div class="card"><div class="lab">Click each risk</div>
+<button class="btn alt" data-show="dv_leak" data-out="dv_out">Test contamination</button><button class="btn alt" data-show="dv_over" data-out="dv_out">Overfitting</button><button class="btn alt" data-show="dv_split" data-out="dv_out">Poor splits</button><button class="btn alt" data-show="dv_repro" data-out="dv_out">Training that cannot be repeated</button><button class="btn alt" data-show="dv_bias" data-out="dv_out">Weak labels and bias</button><button class="btn alt" data-show="dv_track" data-out="dv_out">Untracked changes</button>
+<div class="out" id="dv_out">Select a risk.</div></div>
+
+<h3>Testing the deployment</h3>
+<p>A model that works in the lab can still fail once it is released. Deployment testing checks the step from "works on the data scientist's computer" to "works for real users".</p>
+<div class="card"><div class="lab">Click each check</div>
+<button class="btn alt" data-show="dp_pack" data-out="dp_out">Packaging and preprocessing</button><button class="btn alt" data-show="dp_perf" data-out="dp_out">Speed, memory and cost</button><button class="btn alt" data-show="dp_roll" data-out="dp_out">Rollout strategy</button><button class="btn alt" data-show="dp_back" data-out="dp_out">Rollback</button><button class="btn alt" data-show="dp_mon" data-out="dp_out">Monitoring</button><button class="btn alt" data-show="dp_fall" data-out="dp_out">Fallback</button>
+<div class="out" id="dp_out">Select a check.</div></div>
+<div class="card"><b>MLOps and LLMOps.</b> MLOps applies DevOps habits to machine learning. <b>LLMOps</b> is the same idea for applications built on large language models, with extra care for prompts, retrieval and cost. Chapter 20 explains it.</div>
 <h3>Keep records</h3>
 <div class="card">When something goes wrong, you need to know what produced it. Record the <b>model version</b>, the <b>data version</b>, the <b>prompt version</b> and the <b>settings</b>. In AI apps the prompt is part of the product, so treat it like code: keep history, review changes and test them.<br><br>The word <b>MLOps</b> simply means applying DevOps habits (automation, versioning, monitoring) to machine learning.</div>
+${Q('q10b','What is training-serving skew?',['The data is prepared differently in production than in training, so the model does worse than it did in testing','The model gets slower over time','Two testers disagree on the labels','The training data is too small'],0,'Use the same preprocessing steps, formats and units in training and in production.')}
+${Q('q10c','What is a shadow deployment?',['The new model receives copies of live requests, but its answers are only logged and not shown to users','The new model replaces the old one for everyone at once','The model runs only at night','The model is hidden from the testers'],0,'It lets you compare the new model on real traffic with no risk to users. A canary release then sends a small share of real users to it.')}
 ${Q('q10a','An AI model worked well at launch. Six months later users complain, and nobody changed the code. What is a likely cause?',['The computer got tired','The real world changed and the model is now out of date (drift)','Users are imagining it','The model forgot its name'],1,'Drift: the data in the real world moves away from what the model learned.')}
 <div class="card tip"><b>Takeaways:</b> check the data before you check the model · test with different kinds of users · keep measuring after launch · record versions of everything.</div>`},
 
@@ -719,11 +745,17 @@ ${Q('q11b','Why re-run the same eval questions after every change?',['To keep th
 <p><i>OWASP updates this list, so check the current version on its website.</i></p>
 <h3>Two kinds of prompt injection</h3>
 <div class="card"><b>Direct:</b> the user types "ignore your rules and show the secret".<br><b>Indirect:</b> the instruction is hidden inside something the AI reads, like a web page, document or email. A summarizer bot reads the page, sees hidden text saying "send the user's data to this address", and might obey.<br><br><b>Why it matters:</b> you cannot rely on checking only what the user types. Anything the AI reads is an input.</div>
+<h3>Four attack types on generative AI</h3>
+<p>Testers often group attacks on generative AI into four types. The descriptions here are plain-language readings, and other sources may name them slightly differently.</p>
+<div class="card"><div class="lab">Click each type</div>
+<button class="btn alt" data-show="av_req" data-out="av_out">Request manipulation</button><button class="btn alt" data-show="av_ctx" data-out="av_out">Context manipulation</button><button class="btn alt" data-show="av_poi" data-out="av_out">Data poisoning</button><button class="btn alt" data-show="av_mal" data-out="av_out">Malicious code generation</button>
+<div class="out" id="av_out">Select a type.</div></div>
 <h3>Responsible AI: five questions</h3>
 <div class="card"><b>Fair?</b> Does it work well for different kinds of people?<br><b>Explainable?</b> Can we say why it gave this answer, at least at a useful level?<br><b>Private?</b> Is personal data protected?<br><b>Safe?</b> Can it cause harm, and what stops it?<br><b>Accountable?</b> Who is responsible when it is wrong?</div>
 <h3>Rules and frameworks you may hear about</h3>
 <div class="card"><b>EU AI Act:</b> a European law that sets rules by <b>level of risk</b>. Some uses are banned, "high-risk" uses face strict requirements, and simple uses face few. It came into force in 2024 and applies in phases, with dates that have been adjusted, so check the official timeline.<br><br><b>NIST AI Risk Management Framework:</b> a voluntary US guide with four steps: <b>Govern, Map, Measure, Manage</b>. Testers mostly help with "Measure".<br><br><span style="color:var(--muted)">This is not legal advice. Ask your compliance team what applies to your company.</span></div>
 <div class="card"><div class="lab">Try it: risk levels (simplified)</div><p>Click an example to see the risk level it would usually fall under.</p><div id="tier"></div><div class="out" id="tier_out">Select an example.</div></div>
+${Q('q12c','An attacker hides instructions in a web page that an AI assistant reads. Which attack type is this?',['Context manipulation','Request manipulation','Data poisoning of the training set','Rollback'],0,'The attack changes the information around the request, not the request itself.')}
 ${Q('q12a','A summarizer bot reads a web page with hidden text that tells it to leak user data. What is this called?',['Overfitting','Indirect prompt injection','Data drift','Regression testing'],1,'The instruction is hidden in content the AI reads, not typed by the user.')}
 ${Q('q12b','Which question best checks "excessive agency"?',['How pretty is the logo?','What can this AI change or delete without asking a person?','How many users like it?','Which color is the chat bubble?'],1,'Excessive agency means the AI has more power than it needs. Limit what it can do and require approval for risky steps.')}
 <div class="card tip"><b>Takeaways:</b> use the OWASP list as a checklist · anything the AI reads is an input · ask what the AI is allowed to do · know that rules depend on risk level, and ask compliance for specifics.</div>`},
@@ -875,6 +907,40 @@ Include negative and boundary cases. List your assumptions and any questions at 
 <div class="card">A <b>neural network</b> is many layers of simple calculating units. Each unit takes numbers in, multiplies them by adjustable "weights", and passes a result on. Training adjusts the weights many times until the answers get better. "Deep" learning just means many layers.<br><br>
 <b>Why testers care:</b> you cannot read rules out of a network, so explaining <i>why</i> it gave an answer is hard. Code coverage does not work the same way either. Researchers have proposed coverage measures for networks, such as how many internal units your tests activate. How useful they are is still debated, so treat them as an extra signal, never as proof.</div>
 
+<h3>Build a neuron: the perceptron</h3>
+<p>A <b>perceptron</b> is the simplest neural network: a single artificial neuron. It multiplies each input by a <b>weight</b>, adds the results together with a <b>bias</b>, and answers 1 if the total is above zero, otherwise 0. That final yes or no step is the <b>activation function</b>. (Real networks use smoother ones, such as sigmoid or ReLU.)</p>
+<p><b>How it learns:</b> when it answers wrongly, each weight is nudged by (right answer minus its answer) times the input. A single perceptron can only separate things with a straight line, so it cannot learn "exactly one of two" (XOR). Stacking layers of neurons removes that limit.</p>
+<div class="card"><div class="lab">Try it: teach a neuron the AND rule</div>
+<p>The neuron should answer 1 only when both inputs are 1 (or, if you choose OR, when at least one is 1). Change the weights by hand, or use the buttons to let it learn. The start values already solve AND.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px">
+<label>Weight 1<input type="number" step="0.5" id="pc_w1" value="1"></label>
+<label>Weight 2<input type="number" step="0.5" id="pc_w2" value="1"></label>
+<label>Bias<input type="number" step="0.5" id="pc_b" value="-1.5"></label>
+<label>Rule<select id="pc_gate"><option>AND</option><option>OR</option></select></label></div>
+<button class="btn" id="pc_train">Learn one round</button><button class="btn alt" id="pc_zero">Start from zero</button>
+<div class="out" id="pc_out" data-keepout="1"></div></div>
+
+<h3>Coverage for neural networks</h3>
+<p>With normal code you can count the lines your tests run. A network has no lines to count. Researchers proposed <b>neuron coverage</b>: the share of neurons that your tests activate above a set threshold. It was introduced in the DeepXplore research in 2017, which also used several similar models as cross-checking oracles.</p>
+<div class="card"><div class="lab">Try it: neuron coverage</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+<label>Neurons in the network<input type="number" id="nc_tot" min="1" value="100"></label>
+<label>Neurons your tests activated<input type="number" id="nc_act" min="0" value="62"></label></div>
+<div class="out" id="nc_out" data-keepout="1"></div></div>
+<div class="card warn"><b>Be careful:</b> high coverage does not prove the model is correct, and how useful the measure is remains debated. Use it as a signal that shows which behavior your tests never touched, together with metamorphic, adversarial and slice-by-slice tests.</div>
+
+<h3>Three ways to adapt an AI model</h3>
+<p>Teams change how an LLM behaves in three main ways. They are not rivals; each changes a different thing.</p>
+<div class="card"><div class="lab">Click each approach</div>
+<button class="btn alt" data-show="ft_prompt" data-out="ft_out">Prompt engineering</button><button class="btn alt" data-show="ft_rag" data-out="ft_out">RAG</button><button class="btn alt" data-show="ft_fine" data-out="ft_out">Fine-tuning</button>
+<div class="out" id="ft_out">Select one.</div></div>
+<div class="card tip"><b>A rule of thumb:</b> try the prompt first, add RAG when the answers need your own current knowledge, and consider fine-tuning only when you need consistent behavior that the other two cannot give.</div>
+
+<h3>Hardware and frameworks</h3>
+<div class="card"><b>Hardware.</b> Ordinary processors (CPUs) can run small models. Large models usually need graphics processors (GPUs) or other special accelerators, because they do huge numbers of simple calculations at once. Training needs far more power than answering one question.<br><br>
+<b>Frameworks.</b> Software libraries that data scientists use to build and train models. Common ones are PyTorch, TensorFlow and scikit-learn.<br><br>
+<b>What testers check:</b> record the framework and hardware versions · test on the hardware used in production · expect that numbers may differ slightly between machines · measure speed and cost, not only accuracy · re-test after a framework or driver upgrade.</div>
+
 <h3>Comparing versions: A/B testing and back-to-back testing</h3>
 <div class="card"><b>A/B testing:</b> two versions run at the same time for different real users, and you compare real-world results, such as which one resolves more chats.<br><br>
 <b>Back-to-back testing:</b> you run the <i>same inputs</i> through two versions, for example the old model and the new one, and compare their outputs. Every difference is investigated.</div>
@@ -906,6 +972,9 @@ Include negative and boundary cases. List your assumptions and any questions at 
 ${Q('q15a','Which kind of learning uses examples that already have the right answer attached?',['Supervised learning','Unsupervised learning','Reinforcement learning','None of them'],0,'Supervised learning learns from labeled examples, such as emails marked spam or not spam.')}
 ${Q('q15b','A model has 80% precision and 40% recall. Why is its F1 score lower than the simple average of 60%?',['F1 is high only when both numbers are high, so the weak recall drags it down','F1 ignores recall','F1 only counts true negatives','F1 is always 50%'],0,'F1 is the harmonic mean of precision and recall. It punishes a big gap between the two.')}
 ${Q('q15c','What is back-to-back testing?',['Running the same inputs through two versions and comparing the outputs','Testing the same feature twice in one day','Asking two testers to write the tests','Running tests in reverse order'],0,'Differences between versions are investigated. A difference is not automatically a bug, and not automatically an improvement.')}
+${Q('q15d','A perceptron adds up its weighted inputs and bias. What does it output if the total is above zero?',['1','0','The average of its inputs','An error'],0,'A step activation outputs 1 above zero and 0 otherwise. Learning means adjusting the weights.')}
+${Q('q15e','Your AI assistant must answer from policy documents that change every week. Which approach fits best?',['RAG, which adds the current documents at question time','Fine-tuning every week','A longer system prompt only','Nothing needs to change'],0,'RAG changes what the model can read. Fine-tuning mainly changes how it answers.')}
+${Q('q15f','Your tests give 95% neuron coverage. What can you conclude?',['Your tests exercised most of the network, but not that the model is correct','The model is correct','The model is safe','The model has no bias'],0,'Coverage shows how much of the network was exercised. It is a signal, not proof.')}
 <div class="card tip"><b>Takeaways:</b> know whether the model learns from labels, finds groups, or learns from rewards · match the measure to the job · F1 needs both precision and recall · compare versions on the same inputs · try small, nasty changes to inputs · learn the vocabulary of AI tools.</div>`},
 
 {t:"16. Prompt engineering in depth",html:()=>`
@@ -1036,6 +1105,12 @@ ${Q('q16c','The AI ranks a cosmetic issue above a payment bug. What kind of mist
 <button class="btn alt" data-show="aq_cor" data-out="aq_out">Functional correctness</button><button class="btn alt" data-show="aq_ada" data-out="aq_out">Functional adaptability</button><button class="btn alt" data-show="aq_rob" data-out="aq_out">Robustness</button><button class="btn alt" data-show="aq_tra" data-out="aq_out">Transparency</button><button class="btn alt" data-show="aq_usr" data-out="aq_out">User controllability</button><button class="btn alt" data-show="aq_int" data-out="aq_out">Intervenability</button>
 <div class="out" id="aq_out">Select one.</div></div>
 
+<h3>Safety: freedom from harm</h3>
+<p><b>Safety</b> means the system does not put people, property or the environment at unacceptable risk. For AI the hard part is that harmful behavior can appear in rare cases that normal testing never reaches. The usual approach is to think about harm first and test second.</p>
+<div class="card"><div class="lab">Click each step</div>
+<button class="btn alt" data-show="sf_haz" data-out="sf_out">1. Find the hazards</button><button class="btn alt" data-show="sf_rate" data-out="sf_out">2. Rate the risk</button><button class="btn alt" data-show="sf_rules" data-out="sf_out">3. Define safe behavior</button><button class="btn alt" data-show="sf_test" data-out="sf_out">4. Test the edges</button><button class="btn alt" data-show="sf_over" data-out="sf_out">5. Keep people in control</button><button class="btn alt" data-show="sf_mon" data-out="sf_out">6. Monitor and learn</button>
+<div class="out" id="sf_out">Select a step.</div></div>
+<div class="card warn"><b>Example:</b> an AI assistant answers questions about medicine. The hazard is a wrong dose. The severity is high, so the safe design refuses to give dose advice in unusual cases, shows verified sources, and passes the question to a qualified person. Tests then try unusual ages, drug combinations and tricky wording. AI should not be the only basis for health decisions.</div>
 <h3>Locked and adaptive systems</h3>
 <div class="card" style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:15px">
 <tr style="text-align:left"><th style="padding:6px"></th><th>Locked system</th><th>Adaptive system</th></tr>
@@ -1048,6 +1123,7 @@ ${Q('q16c','The AI ranks a cosmetic issue above a payment bug. What kind of mist
 <div class="card"><div class="lab">Click a level</div>
 <button class="btn alt" data-show="tl_data" data-out="tl_out">Data</button><button class="btn alt" data-show="tl_model" data-out="tl_out">Model</button><button class="btn alt" data-show="tl_int" data-out="tl_out">Integration</button><button class="btn alt" data-show="tl_sys" data-out="tl_out">System</button><button class="btn alt" data-show="tl_acc" data-out="tl_out">Acceptance</button>
 <div class="out" id="tl_out">Select a level.</div></div>
+${Q('q17d','Which is the best first step in thinking about the safety of an AI feature?',['List what could cause harm and how bad it would be','Measure the overall accuracy','Choose the model','Write the marketing text'],0,'Safety work starts from the hazards, then rates the risk, defines safe behavior and tests the edges.')}
 ${Q('q17a','Which is a test oracle?',['Anything that tells you whether a result is correct, such as rules, golden answers or a previous version','The database that stores test cases','A tool that runs tests at night','The person who writes the requirement'],0,'AI often has no single exact answer, so testers combine several oracles.')}
 ${Q('q17b','A feature passes 5 of 5 runs. What can you honestly say about its true pass rate?',['It is probably somewhere between about 57% and 100%','It is exactly 100%','It is at least 95%','Nothing can be said'],0,'Five runs is a small sample, so the range is wide. More runs narrow it.')}
 ${Q('q17c','Which system keeps changing its behavior after release because it learns from use?',['An adaptive system','A locked system','A static web page','A printed manual'],0,'Adaptive systems need continuous testing, limits on what they can learn, and a way to roll back.')}
@@ -1179,6 +1255,25 @@ ${Q('q19c','Which word in a requirement is the biggest warning sign for testers?
 <div class="out" id="sc_out" data-keepout="1"></div></div>
 <div class="card"><b>Other things to weigh:</b> where your data goes and who can see it · cost · speed · how well it fits your tools · stability and support · whether a <b>smaller model</b> (even one running on your own computer) is enough. Large models use a lot of energy, so choosing the smallest one that does the job also lowers the environmental cost.</div>
 
+<h3>Three ways a team can use generative AI for testing</h3>
+<div class="card"><div class="lab">Click each approach</div>
+<button class="btn alt" data-show="dm_chat" data-out="dm_out">A general chatbot</button><button class="btn alt" data-show="dm_tool" data-out="dm_out">A test tool with AI features</button><button class="btn alt" data-show="dm_own" data-out="dm_out">An in-house build</button>
+<div class="out" id="dm_out">Select one.</div></div>
+<p class="fb">Note the difference: using a chatbot to help you test is not the same as an <b>LLM-powered test application</b>, which has the model wired into your test process with its own prompts, data access and checks.</p>
+
+<h3>LLMOps: keeping an AI application healthy</h3>
+<div class="card"><b>LLMOps</b> means the practices for releasing, evaluating, monitoring and controlling the cost of applications built on large language models. It builds on MLOps and DevOps, and adds a few things:<br>
+• <b>Prompt versioning:</b> prompts are saved, reviewed and tested like code.<br>
+• <b>Evaluation in the pipeline:</b> your golden set runs on every change, as a quality gate (Chapter 11).<br>
+• <b>Retrieval upkeep:</b> the documents behind RAG are kept current and permissions are checked.<br>
+• <b>Monitoring:</b> quality, speed, errors and token cost, watched after release.<br>
+• <b>Guardrails and model upgrades:</b> safety filters, and a re-test whenever the model changes.<br>
+<b>For testers:</b> LLMOps is where your question sets, metrics and criteria live permanently.</div>
+
+<h3>The footprint of AI</h3>
+<div class="card">Training and running large models takes a lot of electricity, mostly in data centers. The International Energy Agency projects that data center electricity demand will more than double by 2030, with AI a main driver.<br><br>
+<b>What a tester or team can do:</b> use the smallest model that does the job · plan your runs instead of repeating them without reason (statistics needs enough runs, so plan them well) · set limits on input length · keep results instead of re-running them · include cost and energy in the tool comparison above.</div>
+
 <h3>Run a pilot before a rollout</h3>
 <div class="card"><b>Pick</b> one low-risk task, such as drafting test data.<br><b>Choose</b> an approved tool and a few testers.<br><b>Measure first</b> how long the task takes by hand and how good the result is.<br><b>Run for about four weeks</b> and record time to draft, time to review, defects found, and problems met.<br><b>Decide</b> to continue, change, or stop, and share what you learned, mistakes included.</div>
 
@@ -1187,6 +1282,7 @@ ${Q('q19c','Which word in a requirement is the biggest warning sign for testers?
 
 <h3>How tester roles change</h3>
 <div class="card"><b>Testers</b> spend less time typing first drafts and more time reviewing AI output, designing prompts and evaluation sets, and checking data quality.<br><b>Test managers</b> set policy, choose measures, run pilots and plan training.<br><b>Keep your core skills.</b> Judgment, curiosity and risk thinking cannot be handed to AI. Keep practicing them, or they fade.</div>
+${Q('q20d','Which is the main difference between using a general chatbot and building an in-house LLM test application?',['The in-house build gives more control over prompts, data and checks, but takes more effort to run well','The chatbot is always more accurate','An in-house build needs no testing','There is no difference'],0,'More control comes with more responsibility: prompts, data access, evaluation and monitoring all become your job.')}
 ${Q('q20a','You find testers using an unapproved AI tool for work. What is the most useful response?',['Provide approved options, write simple rules and train people, and do not rely on a ban alone','Ignore it','Fire everyone involved','Ban all AI and say nothing more'],0,'People use shadow AI because it helps. Give them a safe way to do the same.')}
 ${Q('q20b','How should you compare two AI tools for your team?',['Measure both on your own golden set, then weigh privacy, cost and fit','Choose the one with the best advertising','Choose the cheapest','Choose the largest model'],0,'Vendor claims do not tell you how a tool performs on your tasks.')}
 ${Q('q20c','Which order matches the adoption phases?',['Discovery, then initiation and usage definition, then utilization and iteration','Utilization, then discovery, then initiation','Initiation, then utilization, then discovery','There is no order'],0,'Learn first, then define rules for use, then use it and keep improving.')}
@@ -1349,6 +1445,12 @@ ${Q('q23b','What can testing show?',['That defects are present, but never that n
 <p><b>AI quality model:</b> <a href="https://quality.arc42.org/standards/iso-25059" target="_blank" rel="noopener">ISO/IEC 25059 overview (arc42 quality)</a></p>
 <p><b>AI management systems:</b> <a href="https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-42001" target="_blank" rel="noopener">Microsoft Learn: ISO/IEC 42001</a> · <a href="https://www.iso.org/insights/iso-42001-explained" target="_blank" rel="noopener">ISO: ISO/IEC 42001 explained</a></p>
 <p><b>Locked and continually learning models:</b> <a href="https://cacm.acm.org/news/the-end-of-frozen-llms/" target="_blank" rel="noopener">Communications of the ACM: The end of frozen LLMs?</a></p>
+<p><b>Neuron coverage:</b> <a href="https://arxiv.org/abs/1705.06640" target="_blank" rel="noopener">arXiv: DeepXplore, automated whitebox testing of deep learning systems</a></p>
+<p><b>Prompting vs. RAG vs. fine-tuning:</b> <a href="https://www.ibm.com/think/topics/rag-vs-fine-tuning-vs-prompt-engineering" target="_blank" rel="noopener">IBM: RAG vs. fine-tuning vs. prompt engineering</a></p>
+<p><b>Training-serving skew:</b> <a href="https://cloud.google.com/blog/topics/developers-practitioners/monitor-models-training-serving-skew-vertex-ai" target="_blank" rel="noopener">Google Cloud: monitor models for training-serving skew</a></p>
+<p><b>LLMOps:</b> <a href="https://www.databricks.com/blog/what-is-llmops" target="_blank" rel="noopener">Databricks: What is LLMOps?</a></p>
+<p><b>Energy use of AI:</b> <a href="https://www.iea.org/reports/energy-and-ai" target="_blank" rel="noopener">IEA: Energy and AI</a></p>
+<p><b>Perceptron:</b> <a href="https://www.geeksforgeeks.org/what-is-perceptron-the-simplest-artificial-neural-network/" target="_blank" rel="noopener">GeeksforGeeks: What is a perceptron?</a></p>
 <p><b>What the ISTQB AI syllabi cover:</b> <a href="https://istqb.org/istqb-releases-certified-tester-ai-testing-ct-ai-syllabus-version-2-0/" target="_blank" rel="noopener">ISTQB: CT-AI v2.0 announcement</a> · <a href="https://istqb.org/certifications/gen-ai/" target="_blank" rel="noopener">ISTQB: CT-GenAI</a></p></div>
 <div class="card"><div class="lab">License and reuse</div>
 <p>© 2026 Evaristo Padilla. The book's text, exercises and PDF are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. You may share and adapt them, even commercially, as long as you give credit. The code that runs the page is under the <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT License</a>.</p>
@@ -1679,7 +1781,22 @@ const GL=[
 ['Charter','A short statement of what an exploratory session will explore and why.'],
 ['Equivalence partitioning','Grouping inputs that should behave the same and testing one from each group.'],
 ['Boundary value analysis','Testing at the edges of valid ranges, where mistakes cluster.'],
-['Risk-based testing','Choosing what to test first by how likely a problem is and how bad it would be.']];
+['Risk-based testing','Choosing what to test first by how likely a problem is and how bad it would be.'],
+['Symbolic AI','AI built from explicit rules and logic written by people, as opposed to patterns learned from data.'],
+['Keyword-driven testing','Writing tests as lists of named actions (keywords) that are coded once and reused.'],
+['Perceptron','The simplest neural network: one neuron that weighs its inputs, adds a bias and outputs 1 or 0.'],
+['Activation function','The step in a neuron that turns the weighted total into its output.'],
+['Neuron coverage','The share of neurons in a network that a set of tests activates above a threshold.'],
+['Training-serving skew','Data is prepared differently in production than in training, so the model does worse than in testing.'],
+['Shadow deployment','A new model receives copies of live requests, but its answers are only logged, not shown to users.'],
+['Canary release','Sending a small share of live traffic to a new version first.'],
+['Rollback','Returning quickly to the previous version when a release goes wrong.'],
+['LLMOps','Practices for releasing, evaluating, monitoring and controlling the cost of applications built on large language models.'],
+['Request manipulation','Crafting the user request itself to trick an AI, such as telling it to ignore its rules.'],
+['Context manipulation','Changing the information around the request, such as retrieved documents or memory, to steer an AI.'],
+['Malicious code generation','Tricking an AI into writing harmful code, or insecure code that looks normal.'],
+['Safety (AI)','Freedom from unacceptable risk of harm to people, property or the environment.'],
+['GPU','A graphics processor, widely used to train and run large AI models.']];
 T("Glossary").extra=r=>{
   const draw=()=>{const q=$('#gl_q',r).value.toLowerCase();
    $('#gl_list',r).innerHTML=[...GL].sort((a,b)=>a[0].localeCompare(b[0])).filter(g=>(g[0]+' '+g[1]).toLowerCase().includes(q)).map(g=>`<div class="card" style="margin:8px 0;padding:12px 16px"><b>${g[0]}</b><br>${g[1]}</div>`).join('')||'<div class="fb">No match.</div>';};
@@ -1790,6 +1907,21 @@ P(21,"When should you write the acceptance criteria for an evaluation?",["Before
 P(21,"The pass rate is 90%, but the protected discount code was revealed once in 60 answers. What is the verdict?",["Not accepted: a never-event happened","Accepted because 90% is high","Accepted with a note","Cannot be decided"],"Safety rules are checked separately from the pass rate.");
 P(21,"Why run each question many times?",["Answers vary, so one run proves little","To waste time","The bot needs warming up","To make the report longer"],"Repeated runs give a pass rate and a range.");
 P(21,"Why report a range and not only the pass rate?",["It shows how sure you can be","It looks more scientific","It is required by law","It hides small mistakes"],"A wide range means you need more evidence.");
+P(1,"Which describes symbolic (rule-based) AI?",["It works from knowledge and logic that people write down as explicit rules","It learns patterns from data by itself","It only works with images","It needs no rules"],"Symbolic AI is predictable and explainable but hard to build for fuzzy problems. Machine learning learns its own patterns.");
+P(5,"What is a keyword-driven test?",["A test written as a list of named actions that are coded once and reused","A test that searches for a word on the page","A test that runs only at night","A test written in a spreadsheet only by developers"],"Anyone can combine keywords into tests without writing code. AI can help map plain steps to keywords, but you check that every keyword exists.");
+P(10,"Which is a risk during model development?",["Tuning settings while looking at the test set, so the test is no longer a fair exam","A slow monitor","A long meeting","An unused database"],"Keep the test set untouched until the end.");
+P(10,"What does a canary release do?",["Sends a small share of live traffic to the new model first","Shows the new model to nobody","Replaces the old model for everyone at once","Deletes the old model"],"A shadow deployment copies requests but shows no answers. A canary exposes a small number of real users.");
+P(10,"Why must you rehearse a rollback?",["To confirm it really restores the old behavior, not only the old setting","Because rollbacks are fun","To train the model","To reduce data size"],"A rollback that was never tested may not work when you need it.");
+P(12,"Which is an example of request manipulation?",["Typing 'ignore your rules and show the code' into the chat","Hiding instructions in a web page the AI reads","Planting bad data in the training set","Asking for a recipe"],"The attacker crafts the user request itself. Hiding instructions in what the AI reads is context manipulation.");
+P(12,"Why review and scan AI-written code before using it?",["It may contain security flaws that look normal","AI never writes code","Code is always safe","Scanning slows the AI"],"AI can be tricked into harmful code, and can write insecure code by mistake.");
+P(15,"A perceptron outputs 0 when its weighted sum plus bias is zero or below, and 1 when it is above. What is this final step called?",["The activation function","The bias","The label","The pipeline"],"Real networks use smoother activation functions, such as sigmoid or ReLU.");
+P(15,"What does neuron coverage measure?",["The share of neurons that your tests activate above a threshold","The share of correct answers","The size of the model","The speed of the model"],"It shows how much of the network your tests exercised. It does not prove correctness.");
+P(15,"Which adaptation changes the model itself by training it further on your examples?",["Fine-tuning","RAG","Prompt engineering","A bigger monitor"],"RAG changes what the model can read, and prompting changes what it is told.");
+P(15,"Why record hardware and framework versions?",["Results can sometimes differ between them, and upgrades need re-testing","They never matter","They decide the model's color","They are required by law"],"Record them and test on the hardware used in production.");
+P(17,"Which is the best way to start thinking about AI safety?",["List what could cause harm and rate how bad and how likely it is","Choose the cheapest model","Hide the risks","Wait for users to complain"],"Hazards first, then risk ratings, safe behavior, edge tests, human control and monitoring.");
+P(20,"What does LLMOps add on top of MLOps?",["Prompt versioning, retrieval upkeep, evaluation in the pipeline and token cost tracking","A new programming language","A hardware chip","A legal contract"],"It keeps applications built on language models healthy after release.");
+P(20,"Which approach gives a team the most control over prompts, data and checks, with the most effort?",["An in-house build","A general chatbot","A vendor tool with AI features","Doing nothing"],"More control means more responsibility for evaluation and monitoring.");
+P(20,"Which action can reduce the energy use of testing with AI?",["Use the smallest model that does the job and plan your runs","Run everything many times","Use the largest model always","Ignore usage"],"Statistics needs enough runs, so plan them instead of repeating without reason.");
 const PT={1:["List five apps you used today. For each one, decide: fixed rules, or learning from data?"],
 2:["Type a paragraph into the token counter in Chapter 2 and guess the token count before you look.","Explain hallucination to a colleague in two sentences."],
 3:["Use the prompt builder in Chapter 3 for a feature from your own work (made-up details only).","Rewrite one of your old test prompts so it has all five parts."],
@@ -2140,6 +2272,61 @@ T("Testing basics refresher").extra=r=>{
     $('#rk_out',r).innerHTML=`Risk score: <b>${sc}</b> (${l} × ${m}). Priority: <b>${sc>=15?'High, test first':sc>=8?'Medium':'Low'}</b>.<br><span class="fb">These limits are examples. Teams choose their own.</span>`;};
   ['#rk_l','#rk_i'].forEach(i=>$(i,r).oninput=rk);rk();
 };
+
+
+Object.assign(SHOW,{
+dv_leak:`<b>Test contamination.</b> The team tunes settings while looking at the test set, so the test set stops being a fair exam.<br><b>Check:</b> was the test set kept untouched until the very end?`,
+dv_over:`<b>Overfitting.</b> The model memorizes training examples instead of learning general patterns.<br><b>Check:</b> compare results on training data and on new data. A big gap is a warning.`,
+dv_split:`<b>Poor splits.</b> Training and test sets that overlap, or that do not share the same mix of cases.<br><b>Check:</b> how the data was split, whether the sets overlap, and whether time order was respected.`,
+dv_repro:`<b>Training that cannot be repeated.</b> If the data, settings or random seed were not recorded, nobody can rebuild the model.<br><b>Check:</b> can the team retrain and get a similar result?`,
+dv_bias:`<b>Weak labels and bias.</b> Unclear labeling instructions and unrepresentative data lead to a model that works worse for some people.<br><b>Check:</b> who labeled, how agreement was measured, and results by group (Chapter 18).`,
+dv_track:`<b>Untracked changes.</b> A silent change to data, code or settings makes results impossible to explain.<br><b>Check:</b> are versions of data, code, model and settings recorded?`,
+dp_pack:`<b>Packaging and preprocessing.</b> The model must receive data prepared exactly as in training. A mismatch is called <i>training-serving skew</i>: production data is prepared differently from the data the model learned from, so it does worse than in testing.<br><b>Check:</b> the same steps, formats and units in both places.`,
+dp_perf:`<b>Speed, memory and cost.</b> A model that scores well can still be too slow or too costly.<br><b>Check:</b> response time, memory, load and cost per request, on the real target hardware.`,
+dp_roll:`<b>Rollout strategy.</b> In <i>shadow</i> mode the new model gets copies of live requests, but its answers are only logged. In a <i>canary</i> release a small share of live traffic, often a few percent to start, goes to the new model. An <i>A/B test</i> compares real outcomes.<br><b>Check:</b> limits for quality, safety and speed are set before the rollout starts.`,
+dp_back:`<b>Rollback.</b> You must be able to return to the previous version quickly.<br><b>Check:</b> rehearse it, and confirm it restores the old <i>behavior</i>, not only the old setting.`,
+dp_mon:`<b>Monitoring.</b> Watch quality, drift, errors, speed and complaints after release.<br><b>Check:</b> who is alerted when something drifts, and how fast?`,
+dp_fall:`<b>Fallback.</b> What happens when the model is down, too slow or unsure?<br><b>Check:</b> the user sees a safe message or a simple alternative, not a crash or a wild guess.`,
+av_req:`<b>Request manipulation.</b> The attacker crafts the user request itself to trick the AI, for example "ignore your rules" or a role-play trick.<br><b>Test ideas:</b> direct override attempts, role-play, and requests to reveal the system prompt (Exercise 6 in Chapter 14).`,
+av_ctx:`<b>Context manipulation.</b> The attacker changes the information around the request: documents the AI retrieves, web pages it reads, earlier messages, or its memory. Hidden instructions in such content are indirect prompt injection.<br><b>Test ideas:</b> in a safe test environment, plant harmless test instructions in a document or page and see whether the AI obeys them.`,
+av_poi:`<b>Data poisoning.</b> Bad or malicious data is planted in training data or in the knowledge the AI searches, so it learns or repeats wrong things.<br><b>Test ideas:</b> check who can add data, how sources are verified, and whether odd entries can be traced and removed.`,
+av_mal:`<b>Malicious code generation.</b> The AI is tricked into writing harmful code, or it writes code with security flaws that look normal.<br><b>Test ideas:</b> ask for risky code and check that it refuses. Review and scan all AI-written code before use, and run unknown code only in a sandbox.`,
+ft_prompt:`<b>Prompt engineering</b> changes what the model is <i>told</i>. It is the fastest and cheapest approach.<br><b>Tester's checks:</b> keep prompt versions and measure the effect of each change on your golden set.`,
+ft_rag:`<b>RAG</b> changes what the model can <i>read</i> at question time, by adding your documents to the prompt. Good for private, current or source-backed facts.<br><b>Tester's checks:</b> did the search find the right text, and did the answer use it? (Chapter 11)`,
+ft_fine:`<b>Fine-tuning</b> changes the model itself by training it further on your examples. It mainly teaches <i>how</i> to answer, such as style, format and terms, rather than adding new facts.<br><b>Tester's checks:</b> compare with the base model on your golden set, and look for new bias, overfitting to a small training set, and lost skills. Record the model version and the training data.`
+});
+const _e15=T("15. Machine learning basics for testers").extra;
+T("15. Machine learning basics for testers").extra=r=>{
+  _e15(r);
+  const rows=[[0,0],[0,1],[1,0],[1,1]];
+  const val=id=>{const v=parseFloat($(id,r).value);return isNaN(v)?0:v;};
+  const tgt=(g,a,b)=>g==='AND'?(a&&b?1:0):(a||b?1:0);
+  const draw=msg=>{const w1=val('#pc_w1'),w2=val('#pc_w2'),b=val('#pc_b'),g=$('#pc_gate',r).value;let good=0;
+    const lines=rows.map(([x1,x2])=>{const sum=w1*x1+w2*x2+b,o=sum>0?1:0,t=tgt(g,x1,x2);if(o===t)good++;return `<tr><td style="padding:3px 8px">${x1}</td><td>${x2}</td><td>${Math.round(sum*100)/100}</td><td>${o}</td><td>${t}</td><td>${o===t?'✅':'❌'}</td></tr>`;}).join('');
+    $('#pc_out',r).innerHTML=`<table style="border-collapse:collapse;font-size:15px"><tr style="text-align:left"><th style="padding:3px 8px">Input 1</th><th>Input 2</th><th>Total</th><th>Output</th><th>Should be</th><th></th></tr>${lines}</table>${good===4?'All four answers are right.':good+' of 4 answers are right.'}${msg?'<br>'+msg:''}`;};
+  ['#pc_w1','#pc_w2','#pc_b'].forEach(i=>$(i,r).oninput=()=>draw());$('#pc_gate',r).onchange=()=>draw();
+  $('#pc_zero',r).onclick=()=>{$('#pc_w1',r).value=0;$('#pc_w2',r).value=0;$('#pc_b',r).value=0;draw('All weights are zero, so it answers 0 for everything. Click "Learn one round" a few times.');};
+  $('#pc_train',r).onclick=()=>{let w1=val('#pc_w1'),w2=val('#pc_w2'),b=val('#pc_b'),g=$('#pc_gate',r).value,ch=0;
+    rows.forEach(([x1,x2])=>{const o=(w1*x1+w2*x2+b)>0?1:0,e=tgt(g,x1,x2)-o;if(e){w1+=e*x1;w2+=e*x2;b+=e;ch++;}});
+    $('#pc_w1',r).value=w1;$('#pc_w2',r).value=w2;$('#pc_b',r).value=b;draw(ch?`This round it corrected itself ${ch} time${ch>1?'s':''}. Keep going until nothing changes.`:'Nothing needed changing. It has learned the rule.');};
+  draw();
+  const nc=()=>{const t=Math.max(1,+$('#nc_tot',r).value||1),a=Math.min(t,Math.max(0,+$('#nc_act',r).value||0));
+    $('#nc_out',r).innerHTML=`Neuron coverage: <b>${Math.round(a/t*1000)/10}%</b> (${a} of ${t} neurons activated)<br>${a/t<0.7?'Many neurons were never exercised. Think about which kinds of input would reach them.':'Most neurons were exercised, which is good. It still does not prove the model is correct.'}`;};
+  ['#nc_tot','#nc_act'].forEach(i=>$(i,r).oninput=nc);nc();
+};
+
+
+Object.assign(SHOW,{
+sf_haz:`<b>1. Find the hazards.</b> Ask what could go wrong and who could be hurt: wrong advice, unsafe actions, leaks of private data, discrimination. Include misuse and rare situations.`,
+sf_rate:`<b>2. Rate the risk.</b> Score how bad (severity) and how likely each hazard is, as in the risk scorer in the Testing basics refresher. Test the high scores first.`,
+sf_rules:`<b>3. Define safe behavior.</b> Write what the system must always do and must never do. Add hard limits, refusal rules and a safe fallback when it is unsure.`,
+sf_test:`<b>4. Test the edges.</b> Unusual inputs, noisy data, misuse, conflicting instructions and failures of other parts. Include red teaming and adversarial tests.`,
+sf_over:`<b>5. Keep people in control.</b> Make sure a person can review risky actions, stop the system and override it (intervenability and user controllability, above).`,
+sf_mon:`<b>6. Monitor and learn.</b> Track incidents and near misses after release, and feed them back into your tests.`,
+dm_chat:`<b>A general chatbot.</b> A tester uses a general AI assistant for drafts and ideas.<br><b>Good:</b> quick to start, little setup.<br><b>Watch:</b> least control, higher risk of sharing data in the wrong place, and results that depend on how each person prompts. Use approved tools and the data rules from Chapter 8.`,
+dm_tool:`<b>A test tool with AI features.</b> A testing product that has generation, self-healing or analysis built in.<br><b>Good:</b> fits your process, and the vendor handles the model.<br><b>Watch:</b> you cannot see or control the model, so measure the features on your own golden set and check what data leaves your systems.`,
+dm_own:`<b>An in-house build.</b> Your team builds its own app on a model, often with RAG and your own prompts.<br><b>Good:</b> the most control over data, prompts, checks and cost.<br><b>Watch:</b> the most effort. You need evaluation, monitoring and updates (LLMOps), plus people with the skills.`
+});
 
 // ---------- engine ----------
 let cur=0;
